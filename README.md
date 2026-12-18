@@ -9,7 +9,7 @@ servidor. Projetos, imagens e modelos ficam no aparelho de quem usa.
 Publicado em https://ederdandan.github.io/nossa-arte/ (repo público por decisão
 do autor).
 
-## O que faz (v2.2.0)
+## O que faz (v2.2.1)
 
 - **Modo simples/guiado** como porta de entrada de quem chega: "O que você
   quer fazer?" (promoção, story, convite, aniversário, do zero, continuar) →
@@ -61,11 +61,14 @@ do autor).
 - **PWA instalável e offline** (manifest, service worker, ícones) e **aviso de
   nova versão**: o app confere `version.json` ao abrir, ao voltar para a aba e
   a cada 30 min; havendo versão nova, mostra faixa com "Atualizar agora"
-  (salva antes e recarrega direto para a última) e "Depois"
+  (salva antes e recarrega direto para a última) e "Depois". Conferir na hora
+  por **Mais → 🔄 Atualizar o app** (caminho no app instalado, sem puxar a
+  tela; dentro da edição arrastar move a arte e não recarrega, na tela
+  inicial simples dá para puxar para atualizar)
 - **15 temas do editor** (claros e escuros: Dark Studio, Light Paper, Midnight
   Indigo, Emerald Pro, Solar Warm, Cyber Neon, Minimal Cream, Rosa Suave,
-  Verde Menta, Lavanda, Areia, Oceano, Grafite, Pôr do Sol e Uva), pelo botão
-  **🎨 Tema** no topo ou em Configurações, com prévia de cores, troca imediata
+  Verde Menta, Lavanda, Areia, Oceano, Grafite, Pôr do Sol e Uva), por
+  **Mais → 🎨 Tema do editor** ou em Configurações, com prévia de cores, troca imediata
   e escolha salva no aparelho; no primeiro acesso segue o claro/escuro do
   aparelho. Versão visível no topo e em Configurações
 
@@ -94,7 +97,7 @@ Testes (Puppeteer + Chromium local): `node test-v2.js` (regressão),
 aviso de atualização) e `node test-pc.js` (modo PC, menu de contexto,
 Alt+arrastar, marquee, Ctrl+S na pasta mockada, painéis com memória,
 1024/1440/1920, celular) e `node test-themes.js` (15 temas, contraste
-calculado, persistência, botão Tema no celular e no PC) e
+calculado, persistência, tema via Mais/Config e fora da barra, Atualizar o app) e
 `node test-ux.js` (modo simples guiado, modelos primeiro, barra 5+Mais,
 enviar/salvar por tarefa, alvos/fontes medidos, toast com Desfazer,
 letras maiores, ajuda). `npm test` roda os cinco.

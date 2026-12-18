@@ -1,4 +1,4 @@
-/* Testes de usabilidade v2.2: modo simples guiado, modelos primeiro,
+/* Testes de usabilidade v2.2.1: modo simples guiado, modelos primeiro,
    barra 5+Mais, Enviar/Salvar por tarefa, alvos/fontes, toast com
    Desfazer, letras maiores, ajuda e boas-vindas. */
 const puppeteer = require('puppeteer-core');
@@ -16,11 +16,12 @@ function check(name, cond, detail = '') {
   else { failed++; failures.push(name + (detail ? ' — ' + detail : '')); console.log('  ✗ FALHOU:', name, detail); }
 }
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.ico': 'image/x-icon' };
+let servedVersion = { version: '2.2.1', notes: 'teste' };
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
   if (url.pathname.endsWith('version.json')) {
     res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-    return res.end(JSON.stringify({ version: '2.2.0', notes: 'teste' }));
+    return res.end(JSON.stringify(servedVersion));
   }
   let file = path.join(DIR, url.pathname === '/' ? 'index.html' : url.pathname);
   if (!file.startsWith(DIR) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
@@ -127,7 +128,7 @@ const server = http.createServer((req, res) => {
     tools.some(t => t.label.includes('Modelos')), JSON.stringify(tools));
   check('ferramentas com alvo >=44px e fonte >=12px',
     tools.every(t => t.h >= 44 && t.fs >= 12), JSON.stringify(tools));
-  const targets = await ev(() => ['btn-export', 'btn-undo', 'btn-redo', 'btn-theme', 'page-add', 'zoom-in', 'zoom-out', 'zoom-fit']
+  const targets = await ev(() => ['btn-export', 'btn-undo', 'btn-redo', 'page-add', 'zoom-in', 'zoom-out', 'zoom-fit']
     .map(id => { const el = document.getElementById(id); const r = el.getBoundingClientRect();
       return { id, w: r.width, h: r.height, fs: parseFloat(getComputedStyle(el).fontSize) }; }));
   check('alvos principais >=44px de altura', targets.every(t => t.h >= 44), JSON.stringify(targets));
@@ -138,10 +139,10 @@ const server = http.createServer((req, res) => {
     return a.width >= 44 && b.width >= 44 && b.left - a.right >= 2;
   }));
   await page.tap('#tool-more'); await sleep(600);
-  check('Mais abre grade nomeada (Config, Tema, Letras, Simples)', await ev(() => {
+  check('Mais abre grade nomeada (Config, Tema, Atualizar, Letras, Simples)', await ev(() => {
     const t = document.getElementById('modal-more').innerText;
     return document.getElementById('modal-more').classList.contains('open') &&
-      t.includes('Configurações') && t.includes('Tema') && t.includes('Letras maiores') && t.includes('Modo simples');
+      t.includes('Configurações') && t.includes('Tema') && t.includes('Atualizar o app') && t.includes('Letras maiores') && t.includes('Modo simples');
   }));
   await shot('05-celular-mais');
   await ev(() => document.querySelector('[data-close="modal-more"]').click()); await sleep(300);
@@ -202,6 +203,78 @@ const server = http.createServer((req, res) => {
     help.text.includes('WhatsApp') && help.text.includes('letras maiores'), 'itens=' + help.items);
   await shot('07-celular-ajuda');
   await ev(() => document.querySelector('[data-close="modal-help"]').click()); await sleep(300);
+
+  /* ---------- v2.2.1: topo sem Tema, Atualizar no Mais, gesto no canvas ---------- */
+  console.log('\n[v2.2.1 topo, atualizar e gesto]');
+  check('sem botão Tema na barra (celular)', await ev(() => !document.getElementById('btn-theme')));
+  const overscroll = await ev(() => ({
+    workspace: getComputedStyle(document.getElementById('workspace')).overscrollBehaviorY,
+    workspaceTouch: getComputedStyle(document.getElementById('workspace')).touchAction,
+    drawer: getComputedStyle(document.querySelector('.drawer-body')).overscrollBehaviorY,
+    simple: getComputedStyle(document.getElementById('simple-home')).overscrollBehaviorY,
+  }));
+  check('puxar p/ atualizar só fora do editor (canvas/painéis contêm, simples libera)',
+    overscroll.workspace === 'none' && overscroll.workspaceTouch === 'none' &&
+    overscroll.drawer === 'contain' && overscroll.simple === 'auto', JSON.stringify(overscroll));
+  await shot('11-celular-topo-sem-tema');
+  /* arrastar para baixo no canvas move a arte, não recarrega */
+  const dragFrom = await ev(() => {
+    window.__semRecarregar = 'vivo';
+    const n = [...document.querySelectorAll('#elements > div')].find(e => e.textContent.includes('PROMO DA LOJA'));
+    const r = n.getBoundingClientRect();
+    return { x: r.x + r.width / 2, y: r.y + r.height / 2, top: n.style.top };
+  });
+  await page.touchscreen.touchStart(dragFrom.x, dragFrom.y);
+  for (let i = 1; i <= 6; i++) { await page.touchscreen.touchMove(dragFrom.x, dragFrom.y + i * 20); await sleep(60); }
+  await page.touchscreen.touchEnd(); await sleep(700);
+  const dragAfter = await ev(() => {
+    const n = [...document.querySelectorAll('#elements > div')].find(e => e.textContent.includes('PROMO DA LOJA'));
+    return { mark: window.__semRecarregar, top: n.style.top };
+  });
+  check('arrastar para baixo no canvas não recarrega a página', dragAfter.mark === 'vivo', JSON.stringify(dragAfter));
+  check('arrastar para baixo move o elemento', dragAfter.top !== dragFrom.top,
+    dragFrom.top + ' -> ' + dragAfter.top);
+  await ev(() => document.getElementById('btn-undo').click()); await sleep(500);
+  /* Mais -> Atualizar o app com versão nova (mock) mostra o banner */
+  servedVersion = { version: '9.9.9', notes: 'novidades de teste' };
+  await page.tap('#tool-more'); await sleep(500);
+  const updBox = await ev(() => {
+    const b = document.getElementById('more-update'); const r = b.getBoundingClientRect();
+    return { h: r.height, text: b.textContent.trim() };
+  });
+  check('item Atualizar o app no Mais com alvo >=44px', updBox.h >= 44 && updBox.text.includes('Atualizar o app'), JSON.stringify(updBox));
+  await shot('12-celular-mais-atualizar');
+  await page.tap('#more-update'); await sleep(900);
+  check('Atualizar o app com versão nova mostra banner', await ev(() =>
+    document.getElementById('update-banner').classList.contains('visible') &&
+    document.getElementById('update-banner-txt').textContent.includes('v9.9.9')));
+  await ev(() => document.getElementById('btn-update-later').click()); await sleep(300);
+  /* já na mais nova: avisa e oferece recarregar salvando antes */
+  servedVersion = { version: '2.2.1', notes: '' };
+  await ev(() => {
+    const inp = document.getElementById('project-name');
+    inp.value = 'Antes de recarregar'; inp.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await sleep(400);
+  await page.tap('#tool-more'); await sleep(500);
+  await page.tap('#more-update'); await sleep(900);
+  const latestDlg = await ev(() => ({
+    open: document.getElementById('modal-confirm').classList.contains('open'),
+    title: document.getElementById('confirm-title').textContent,
+    text: document.getElementById('confirm-text').textContent,
+    yes: document.getElementById('confirm-yes').textContent,
+  }));
+  check('já na mais nova avisa (v2.2.1) e oferece recarregar',
+    latestDlg.open && latestDlg.title.includes('versão mais nova') &&
+    latestDlg.text.includes('v2.2.1') && latestDlg.yes.includes('Recarregar'), JSON.stringify(latestDlg));
+  await shot('13-celular-ja-na-mais-nova');
+  await Promise.all([
+    page.waitForNavigation({ waitUntil: 'load', timeout: 15000 }).catch(() => {}),
+    page.tap('#confirm-yes'),
+  ]);
+  await sleep(1800);
+  check('recarregar mesmo assim salva antes e volta', page.url().includes('atualizado=2.2.1') &&
+    await ev(() => document.getElementById('project-name').value === 'Antes de recarregar'), page.url());
 
   /* ---------- boas-vindas + editor completo lembrado ---------- */
   console.log('\n[Boas-vindas]');

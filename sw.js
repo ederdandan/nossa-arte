@@ -1,7 +1,7 @@
-/* Nossa Arte v2.2.0 — offline depois da primeira visita.
+/* Nossa Arte v2.2.1 — offline depois da primeira visita.
    Página: rede primeiro (atualização chega rápido), cache como reserva.
    Arquivos: cache primeiro. */
-const CACHE = "nossa-arte-v2.2.0";
+const CACHE = "nossa-arte-v2.2.1";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png"];
 self.addEventListener("install", e => {

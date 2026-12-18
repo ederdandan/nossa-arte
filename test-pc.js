@@ -18,7 +18,7 @@ const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
   if (url.pathname.endsWith('version.json')) {
     res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-    return res.end(JSON.stringify({ version: '2.2.0', notes: 'teste' }));
+    return res.end(JSON.stringify({ version: '2.2.1', notes: 'teste' }));
   }
   let file = path.join(DIR, url.pathname === '/' ? 'index.html' : url.pathname);
   if (!file.startsWith(DIR) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {

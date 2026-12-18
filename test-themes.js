@@ -1,4 +1,5 @@
-/* Testes dos temas do editor (v2.1.1): 15 temas, botão Tema no topo,
+/* Testes dos temas do editor (v2.2.1): 15 temas, tema fora da barra
+   (Mais -> Tema / Configurações),
    prévia de cores, contraste calculado, persistência e primeiro acesso
    seguindo o claro/escuro do aparelho. */
 const puppeteer = require('puppeteer-core');
@@ -20,7 +21,7 @@ const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
   if (url.pathname.endsWith('version.json')) {
     res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-    return res.end(JSON.stringify({ version: '2.2.0', notes: 'teste' }));
+    return res.end(JSON.stringify({ version: '2.2.1', notes: 'teste' }));
   }
   let file = path.join(DIR, url.pathname === '/' ? 'index.html' : url.pathname);
   if (!file.startsWith(DIR) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
@@ -50,22 +51,37 @@ const NEW = ['rosa-suave', 'verde-menta', 'lavanda', 'areia', 'oceano', 'grafite
   const theme = () => ev(() => document.documentElement.getAttribute('data-theme'));
   await page.evaluateOnNewDocument(() => { try { if (!localStorage.getItem('nossa-arte-ui')) localStorage.setItem('nossa-arte-ui', JSON.stringify({mode:'full',welcomed:true,propsOpen:true,panelW:312,propsW:288,snap:true})); } catch(e){} });
 
-  /* ---------- celular 390x844: botão Tema alcançável ---------- */
+  /* ---------- celular 390x844: sem botão Tema na barra, via Mais ---------- */
   console.log('\n[Celular 390x844]');
   await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
   await page.goto(BASE + '/index.html', { waitUntil: 'load' });
   await sleep(1400);
-  const btnBox = await ev(() => {
-    const b = document.getElementById('btn-theme'); const r = b.getBoundingClientRect();
-    return { x: r.x, y: r.y, w: r.width, h: r.height, text: b.textContent.trim(),
-             visible: r.width > 0 && r.x >= 0 && r.x + r.width <= innerWidth && r.y >= 0 && r.y + r.height <= innerHeight };
+  const topBox = await ev(() => {
+    const exp = document.getElementById('btn-export').getBoundingClientRect();
+    const name = document.getElementById('project-name').getBoundingClientRect();
+    return { hasThemeBtn: !!document.getElementById('btn-theme'),
+             topbarText: document.querySelector('.topbar').innerText,
+             exportVisible: exp.width > 0 && exp.right <= innerWidth, nameW: name.width };
   });
-  check('botão Tema visível e dentro da tela no celular', btnBox.visible && btnBox.text.includes('Tema'), JSON.stringify(btnBox));
+  check('sem botão Tema na barra do celular', !topBox.hasThemeBtn, JSON.stringify(topBox));
+  check('topo com respiro: Enviar visível e nome com espaço', topBox.exportVisible && topBox.nameW >= 80, JSON.stringify(topBox));
   check('sem rolagem horizontal no celular', await ev(() => document.documentElement.scrollWidth <= innerWidth + 1));
-  await shot('01-celular-topo-tema');
+  await shot('01-celular-topo-sem-tema');
 
-  await page.tap('#btn-theme'); await sleep(500);
-  check('toque no botão abre o seletor de temas', await ev(() =>
+  await page.tap('#tool-more'); await sleep(500);
+  const moreBox = await ev(() => {
+    const t = document.getElementById('more-theme').getBoundingClientRect();
+    const u = document.getElementById('more-update').getBoundingClientRect();
+    return { open: document.getElementById('modal-more').classList.contains('open'),
+             themeH: t.height, updateH: u.height,
+             updateText: document.getElementById('more-update').textContent.trim() };
+  });
+  check('Mais tem Tema e Atualizar o app com alvo >=44px',
+    moreBox.open && moreBox.themeH >= 44 && moreBox.updateH >= 44 && moreBox.updateText.includes('Atualizar o app'),
+    JSON.stringify(moreBox));
+  await shot('01b-celular-mais-tema-atualizar');
+  await page.tap('#more-theme'); await sleep(500);
+  check('Mais -> Tema abre o seletor de temas', await ev(() =>
     document.getElementById('modal-themes').classList.contains('open')));
   const cards = await ev(() => [...document.querySelectorAll('#theme-grid .theme-card')].map(b => ({
     id: b.dataset.theme, name: b.querySelector('.theme-name').textContent,
@@ -146,12 +162,12 @@ const NEW = ['rosa-suave', 'verde-menta', 'lavanda', 'areia', 'oceano', 'grafite
   await page.setViewport({ width: 1440, height: 900, isMobile: false, hasTouch: false });
   await page.reload({ waitUntil: 'load' }); await sleep(1400);
   check('tema escolhido continua no PC', await theme() === 'uva', 'atual=' + await theme());
-  const pcBtn = await ev(() => {
-    const b = document.getElementById('btn-theme'); const r = b.getBoundingClientRect();
-    return { visible: r.width > 0 && r.x + r.width <= innerWidth, text: b.textContent.trim() };
-  });
-  check('botão Tema visível no topo do PC', pcBtn.visible && pcBtn.text.includes('Tema'), JSON.stringify(pcBtn));
-  await page.click('#btn-theme'); await sleep(500);
+  const pcTop = await ev(() => ({
+    hasThemeBtn: !!document.getElementById('btn-theme'),
+    exportVisible: document.getElementById('btn-export').getBoundingClientRect().right <= innerWidth,
+  }));
+  check('sem botão Tema na barra do PC', !pcTop.hasThemeBtn && pcTop.exportVisible, JSON.stringify(pcTop));
+  await ev(() => openThemes()); await sleep(500);
   await shot('04-pc-seletor-temas');
   await ev(() => document.querySelector('#theme-grid .theme-card[data-theme="rosa-suave"]').click());
   await sleep(400);
@@ -180,7 +196,7 @@ const NEW = ['rosa-suave', 'verde-menta', 'lavanda', 'areia', 'oceano', 'grafite
   check('primeiro acesso com aparelho claro abre em tema claro',
     await p2.evaluate(() => document.documentElement.getAttribute('data-theme')) === 'light-paper');
   /* escolha da pessoa vence a preferência do aparelho */
-  await p2.evaluate(() => { document.getElementById('btn-theme').click(); });
+  await p2.evaluate(() => { openThemes(); });
   await sleep(400);
   await p2.evaluate(() => document.querySelector('#theme-grid .theme-card[data-theme="grafite"]').click());
   await sleep(400);

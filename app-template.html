@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b0f19">
-<meta name="description" content="Nossa Arte — a arte é nossa. Editor gráfico local, sem login, sem marca d'água, exportação fiel. v2.2.0">
+<meta name="description" content="Nossa Arte — a arte é nossa. Editor gráfico local, sem login, sem marca d'água, exportação fiel. v2.2.1">
 <script>try{var _t=localStorage.getItem("nossa-arte-theme");if(_t&&/^[a-z-]+$/.test(_t))document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <script>if(/^https?:$/.test(location.protocol)){var _m=document.createElement("link");_m.rel="manifest";_m.href="manifest.webmanifest";document.head.appendChild(_m);}</script>
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -227,8 +227,7 @@ body.space-pan .el-node{cursor:grab!important}
 .theme-swatches i{width:18px;height:18px;flex-shrink:0;border-radius:50%;border:1px solid rgba(128,128,128,.45);display:block}
 .theme-name{font-size:12px;font-weight:800}
 #modal-themes .modal{max-width:560px}
-#btn-theme .theme-ico{font-size:14px;line-height:1}
-@media(max-width:639px){#btn-theme{flex-direction:column;gap:1px;padding:3px 6px;font-size:8px;line-height:1.1;height:38px}#btn-theme .theme-ico{font-size:15px}.topbar .btn{padding:0 8px}#project-name{padding:0 2px}}
+@media(max-width:639px){.topbar .btn{padding:0 8px}#project-name{padding:0 2px}}
 .diff-list{margin:0;padding-left:18px;font-size:12px;line-height:1.65;color:var(--text)}
 
 /* ===== v2.2: usabilidade para todas as idades ===== */
@@ -293,8 +292,6 @@ details.advanced .adv-body{display:flex;flex-direction:column;gap:12px;padding:8
  #project-name{flex:none;height:28px;min-width:0;width:100%;font-size:14px;padding:0 6px}
  #save-status{font-size:12px;padding-left:6px}
  #btn-undo{margin-right:2px}
- #btn-theme{flex-direction:column;gap:0;padding:4px 8px;font-size:12px;height:50px;min-width:52px}
- #btn-theme .theme-ico{font-size:16px}
  #btn-export{min-height:50px;font-size:14px;padding:8px 12px}
  .zoom-pill{top:8px}
 }
@@ -304,7 +301,12 @@ details.advanced .adv-body{display:flex;flex-direction:column;gap:12px;padding:8
 .help-item summary{min-height:52px;display:flex;align-items:center;font-size:15px;font-weight:800;cursor:pointer}
 .help-item p{font-size:14px;line-height:1.55;color:var(--text);margin:4px 0 12px}
 .help-item .btn{margin-bottom:12px}
-#simple-home{display:none;position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;padding:20px 16px calc(24px + env(safe-area-inset-bottom))}
+#simple-home{display:none;position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;overscroll-behavior-y:auto;padding:20px 16px calc(24px + env(safe-area-inset-bottom))}
+/* Puxar para atualizar: liberado fora do editor (tela inicial simples);
+   dentro da edição o gesto é mover elemento/vista, então o canvas e os
+   painéis contêm o overscroll e nunca recarregam no meio do trabalho. */
+.workspace{overscroll-behavior:none}
+.drawer-body,.props-body,.tools{overscroll-behavior:contain}
 #simple-home.open{display:block}
 .simple-inner{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 .simple-head{display:flex;align-items:center;gap:12px}
@@ -357,13 +359,12 @@ body[data-fontscale="130"] .btn,body[data-fontscale="130"] .icon-btn{min-height:
 <body>
 <div class="app">
  <header class="topbar">
-  <div class="brand" aria-hidden="true" title="Nossa Arte — a arte é nossa">N</div><span class="ver" title="Nossa Arte v2.2.0">v2.1</span>
+  <div class="brand" aria-hidden="true" title="Nossa Arte — a arte é nossa">N</div><span class="ver" title="Nossa Arte v2.2.1">v2.1</span>
   <div class="title-wrap"><input id="project-name" aria-label="Nome do projeto (toque para mudar)" title="✏️ Toque para mudar o nome do projeto" value="Minha arte" maxlength="80">
   <span id="save-status" role="status">…</span></div>
   <button class="icon-btn" id="btn-undo" title="Desfazer (Ctrl+Z)" aria-label="Desfazer">↩</button>
   <button class="icon-btn" id="btn-redo" title="Refazer (Ctrl+Y)" aria-label="Refazer">↪</button>
   <button class="btn pc-only" id="btn-folder" title="Pasta de salvamento no PC">📁<span class="hide-sm"> Pasta</span></button>
-  <button class="btn" id="btn-theme" title="Tema do editor" aria-label="Tema do editor"><span class="theme-ico" aria-hidden="true">🎨</span><span>Tema</span></button>
   <button class="btn" id="btn-projects" aria-label="Projetos">🗂<span class="hide-sm"> Projetos</span></button>
   <button class="icon-btn hide-sm" id="btn-help" title="Atalhos de teclado (?)" aria-label="Ajuda e atalhos">?</button>
   <button class="btn pc-only" id="btn-props-toggle" title="Mostrar/ocultar propriedades">Propriedades</button>
@@ -490,6 +491,7 @@ body[data-fontscale="130"] .btn,body[data-fontscale="130"] .icon-btn{min-height:
    <button class="btn" id="more-help">❓ Como faço para…?</button>
    <button class="btn" id="more-letters">🔠 Letras maiores</button>
    <button class="btn" id="more-simple">🏠 Modo simples</button>
+   <button class="btn" id="more-update">🔄 Atualizar o app</button>
    <button class="btn" id="more-grid">▦ Grade liga/desliga</button>
    <button class="btn" id="more-snap">🧲 Encaixe liga/desliga</button>
    <button class="btn" id="more-fit">⛶ Ajustar arte na tela</button>
@@ -546,11 +548,11 @@ body[data-fontscale="130"] .btn,body[data-fontscale="130"] .icon-btn{min-height:
    <p>Toque em <b>Mais</b> na barra de baixo e em <b>🔠 Letras maiores</b>. Cada toque aumenta um pouco; a escolha fica salva.</p>
    <button class="btn" data-help-go="letras">Aumentar as letras</button></details>
   <details class="help-item"><summary>…mudar as cores do editor (tema)?</summary>
-   <p>Toque no botão <b>🎨 Tema</b> no topo e escolha um dos 15 temas, claros e escuros. Muda só o editor — sua arte não muda.</p>
+   <p>Toque em <b>Mais</b> na barra de baixo e em <b>🎨 Tema do editor</b> (ou em Configurações) e escolha um dos 15 temas, claros e escuros. Muda só o editor — sua arte não muda.</p>
    <button class="btn" data-help-go="tema">Escolher tema</button></details>
   <details class="help-item"><summary>…atualizar o aplicativo?</summary>
-   <p>Quando houver versão nova, aparece um aviso no topo com <b>Atualizar agora</b> — ele salva sua arte antes. Para conferir na hora: <b>Mais → Configurações → Buscar atualização</b>.</p>
-   <button class="btn" data-help-go="config">Abrir Configurações</button></details>
+   <p>Quando houver versão nova, aparece um aviso no topo com <b>Atualizar agora</b> — ele salva sua arte antes. Para conferir na hora: <b>Mais → 🔄 Atualizar o app</b>. Dentro da área de edição, arrastar para baixo move a arte (não recarrega, para não interromper seu trabalho); na tela inicial dá para puxar para atualizar. Se o app estiver instalado, sem puxar a tela, o botão <b>Atualizar o app</b> é o caminho.</p>
+   <button class="btn" data-help-go="atualizar">🔄 Atualizar o app agora</button></details>
   <details class="help-item"><summary>…salvar numa pasta do computador?</summary>
    <p>No <b>Chrome ou Edge do computador</b>, toque em <b>📁 Pasta</b> no topo e escolha uma pasta sua: cada alteração grava o arquivo do projeto nela. No celular, tudo já salva sozinho no aparelho.</p></details>
   <details class="advanced"><summary>Atalhos de teclado (computador)</summary><div class="adv-body">
@@ -639,7 +641,7 @@ body[data-fontscale="130"] .btn,body[data-fontscale="130"] .icon-btn{min-height:
 <script>/*__QRCODE_LIB__*/</script>
 <script>
 "use strict";
-/* Nossa Arte v2.2.0. A arte é nossa. 100% local, zero CDN.
+/* Nossa Arte v2.2.1. A arte é nossa. 100% local, zero CDN.
    QR: qrcode-generator de Kazuhiko Arase (MIT), embutido acima. */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -719,7 +721,7 @@ function renderThemeGrid(container){
   container.appendChild(b);
  });
 }
-$("btn-theme").onclick=()=>{renderThemeGrid($("theme-grid"));$("modal-themes").classList.add("open");};
+function openThemes(){renderThemeGrid($("theme-grid"));$("modal-themes").classList.add("open");}
 
 /* ---------- Armazenamento: IndexedDB com reserva honesta ---------- */
 const Store={
@@ -812,7 +814,7 @@ function elLabel(e){
 
 /* ---------- Histórico por projeto + salvamento ---------- */
 let history=[],redoStack=[],saveTimer=null,histTimer=null,dirtyHist=false,emergTimer=null,lastSavedAt=null;
-const APP_VERSION="2.2.0";
+const APP_VERSION="2.2.1";
 function fmtTime(ts){return new Date(ts).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});}
 function savedStatusText(){
  let t=lastSavedAt?("Salvo sozinho ✓ "+fmtTime(lastSavedAt)):"Salvo sozinho ✓";
@@ -3348,7 +3350,7 @@ function buildPanel(type,target){
   easy.querySelector("#cfg-help2").onclick=()=>$("modal-help").classList.add("open");
   add(easy);
   add(h(`<div class="divider"></div><div class="section">Tema do editor (${THEMES.length} temas)</div>
-   <div class="hint">Toque num tema para aplicar na hora. Também dá pelo botão <b>🎨 Tema</b> no topo.</div>`));
+   <div class="hint">Toque num tema para aplicar na hora. Também dá por <b>Mais → 🎨 Tema do editor</b>.</div>`));
   const grid=document.createElement("div");grid.className="theme-grid";
   renderThemeGrid(grid);add(grid);
   add(h(`<div class="divider"></div><div class="section">Salvamento</div>
@@ -3384,11 +3386,7 @@ function buildPanel(type,target){
     deferredInstall=null;
    }else toast("Use o menu do navegador: Instalar aplicativo / Adicionar à tela inicial");
   };
-  appRow.querySelector("#cfg-update").onclick=async()=>{
-   toast("Buscando atualização…");
-   try{if(swRegistration)await swRegistration.update();}catch(e){}
-   await checkForUpdate(true);
-  };
+  appRow.querySelector("#cfg-update").onclick=()=>manualUpdateCheck();
   add(appRow);
   add(h(`<div class="divider"></div>
    <div class="hint"><b>Nossa Arte v${APP_VERSION}</b> — <i>a arte é nossa</i><br>
@@ -3866,10 +3864,11 @@ document.querySelectorAll("[data-more-panel]").forEach(b=>b.onclick=()=>{
  $("modal-more").classList.remove("open");openPanel(b.dataset.morePanel);
 });
 $("more-projects").onclick=()=>{$("modal-more").classList.remove("open");openProjects();};
-$("more-theme").onclick=()=>{$("modal-more").classList.remove("open");$("btn-theme").click();};
+$("more-theme").onclick=()=>{$("modal-more").classList.remove("open");openThemes();};
 $("more-help").onclick=()=>{$("modal-more").classList.remove("open");$("modal-help").classList.add("open");};
 $("more-letters").onclick=cycleLetters;
 $("more-simple").onclick=()=>{$("modal-more").classList.remove("open");setMode("simple",true);};
+$("more-update").onclick=()=>{$("modal-more").classList.remove("open");manualUpdateCheck();};
 $("more-grid").onclick=()=>{$("modal-more").classList.remove("open");$("btn-grid").click();
  toast(state.showGrid?"Grade ligada":"Grade desligada");};
 $("more-snap").onclick=()=>{$("modal-more").classList.remove("open");$("btn-snap").click();};
@@ -3882,8 +3881,9 @@ document.querySelectorAll("[data-help-go]").forEach(b=>b.onclick=()=>{
  if(go==="enviar")$("btn-export").click();
  if(go==="modelos")openPanel("modelos");
  if(go==="letras")cycleLetters();
- if(go==="tema")$("btn-theme").click();
+ if(go==="tema")openThemes();
  if(go==="config")openPanel("config");
+ if(go==="atualizar")manualUpdateCheck();
 });
 /* Foco no ajuste certo ao tocar Fonte/Cor/Tamanho na barra da seleção */
 function focusAjuste(kind){
@@ -3972,9 +3972,9 @@ function showUpdateBanner(version,notes){
  $("update-banner").classList.add("visible");
 }
 function hideUpdateBanner(){$("update-banner").classList.remove("visible");}
-async function checkForUpdate(manual=false){
- if(!/^https?:$/.test(location.protocol)){if(manual)toast("Você está na v"+APP_VERSION);return false;}
- if(updateChecking)return false;
+async function checkForUpdate(manual=false,opts={}){
+ if(!/^https?:$/.test(location.protocol)){if(manual&&!opts.quiet)toast("Você está na v"+APP_VERSION);return null;}
+ if(updateChecking)return null;
  updateChecking=true;
  try{
   const res=await fetch("version.json?t="+Date.now(),{cache:"no-store"});
@@ -3983,23 +3983,23 @@ async function checkForUpdate(manual=false){
   if(data&&data.version&&versionNewer(data.version,APP_VERSION)){
    const dismissedRecently=!manual&&Date.now()-updateDismissedAt<5*60*1000;
    if(!dismissedRecently)showUpdateBanner(data.version,data.notes);
-   if(manual)toast("Nova versão v"+data.version+" disponível");
+   if(manual&&!opts.quiet)toast("Nova versão v"+data.version+" disponível");
    return true;
   }
-  if(manual)toast("Você já está na última versão (v"+APP_VERSION+") ✓");
+  if(manual&&!opts.quiet)toast("Você já está na versão mais nova (v"+APP_VERSION+") ✓");
   return false;
  }catch(e){
-  if(manual)toast("Não consegui conferir agora — você está na v"+APP_VERSION);
-  return false; // offline: silêncio, sem erro para a pessoa
+  if(manual&&!opts.quiet)toast("Não consegui conferir agora — você está na v"+APP_VERSION);
+  return null; // offline: silêncio, sem erro para a pessoa
  }finally{updateChecking=false;}
 }
 $("btn-update-later").onclick=()=>{
  updateDismissedAt=Date.now();hideUpdateBanner();
  toast("Tudo bem — aviso de novo na próxima abertura");
 };
-$("btn-update-now").onclick=async()=>{
+/* Recarrega salvando antes (aparelho + pasta) e indo direto à última. */
+async function reloadSaving(version){
  userUpdating=true;
- $("btn-update-now").textContent="Salvando…";$("btn-update-now").disabled=true;
  try{
   flushSave();
   await saveProject(true);           // aparelho + pasta, antes de recarregar
@@ -4010,10 +4010,35 @@ $("btn-update-now").onclick=async()=>{
    swRegistration.waiting.postMessage({type:"SKIP_WAITING"});
   if(window.caches){const keys=await caches.keys();await Promise.all(keys.map(k=>caches.delete(k)));}
  }catch(e){}
- const v=pendingUpdate?pendingUpdate.version:APP_VERSION;
+ const v=version||APP_VERSION;
  try{sessionStorage.setItem("nossa-arte-updated-to",v);}catch(e){}
  location.replace(location.pathname+"?atualizado="+encodeURIComponent(v));
+}
+$("btn-update-now").onclick=async()=>{
+ $("btn-update-now").textContent="Salvando…";$("btn-update-now").disabled=true;
+ await reloadSaving(pendingUpdate?pendingUpdate.version:APP_VERSION);
 };
+/* "Atualizar o app" (Mais / Configurações / ajuda): confere na hora.
+   Versão nova -> banner de atualizar. Já é a mais nova -> avisa e oferece
+   recarregar mesmo assim, salvando antes. É o caminho no app instalado,
+   onde não existe puxar a tela para atualizar. */
+async function manualUpdateCheck(){
+ toast("Buscando atualização…");
+ try{if(swRegistration)await swRegistration.update();}catch(e){}
+ const r=await checkForUpdate(true,{quiet:true});
+ if(r===true){
+  toast("Nova versão v"+(pendingUpdate?pendingUpdate.version:"")+" disponível — toque em Atualizar agora");
+  return;
+ }
+ if(r===false){
+  const ok=await confirmDlg("Você já está na versão mais nova",
+   "O Nossa Arte já está atualizado (v"+APP_VERSION+"). Quer recarregar mesmo assim? Sua arte é salva antes de recarregar.",
+   "Recarregar");
+  if(ok)await reloadSaving(APP_VERSION);
+  return;
+ }
+ toast("Não consegui conferir agora — você está na v"+APP_VERSION);
+}
 function startUpdateChecks(){
  if(!/^https?:$/.test(location.protocol))return;
  setTimeout(()=>checkForUpdate(false),2500);

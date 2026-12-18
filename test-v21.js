@@ -16,7 +16,7 @@ function check(name, cond, detail = '') {
 }
 
 /* servidor local: arquivos do repo + version.json controlável + página seed v1 */
-let servedVersion = { version: '2.2.0', notes: 'teste' };
+let servedVersion = { version: '2.2.1', notes: 'teste' };
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.md': 'text/markdown' };
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
@@ -394,7 +394,7 @@ const MOCK_FS = () => {
 
   /* ---------- aviso de atualização ---------- */
   console.log('\n[F] Aviso de nova versão');
-  servedVersion = { version: '2.2.0', notes: '' };
+  servedVersion = { version: '2.2.1', notes: '' };
   await ev(() => checkForUpdate(true)); await sleep(600);
   check('versão igual não mostra banner', await ev(() => !document.getElementById('update-banner').classList.contains('visible')));
   servedVersion = { version: '9.9.9', notes: 'novidades de teste' };
@@ -419,7 +419,7 @@ const MOCK_FS = () => {
   await sleep(1800);
   check('atualizar recarregou a página', page.url().includes('atualizado=9.9.9'), page.url());
   check('projeto salvo antes de atualizar', await ev(() => document.getElementById('project-name').value === 'Antes de atualizar'));
-  servedVersion = { version: '2.2.0', notes: '' };
+  servedVersion = { version: '2.2.1', notes: '' };
 
   /* ---------- PWA offline ---------- */
   console.log('\n[G] PWA offline (service worker)');
