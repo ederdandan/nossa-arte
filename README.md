@@ -23,9 +23,10 @@ servidor. Projetos e imagens ficam no aparelho de quem usa.
 
 ## Estado
 
-Simulador v2 em validação. Ainda **não publicado**: falta o pacote PWA instalável
+Simulador v2 publicado para validação em https://ederdandan.github.io/nossa-arte/
+(repo público por decisão do autor). Falta o pacote PWA instalável
 (manifest, service worker, ícones, atualização em um clique), termos/privacidade
-e a hospedagem definitiva.
+e a decisão sobre a hospedagem definitiva.
 
 ## Tecnologia
 
