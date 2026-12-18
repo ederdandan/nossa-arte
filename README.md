@@ -4,29 +4,86 @@
 
 Editor de artes gratuito e 100% local: posts, stories, cartazes, capas e QR Code
 direto no celular ou no PC — sem login, sem marca d'água e sem enviar nada para
-servidor. Projetos e imagens ficam no aparelho de quem usa.
+servidor. Projetos, imagens e modelos ficam no aparelho de quem usa.
 
-## O que já faz (simulador v2)
+Publicado em https://ederdandan.github.io/nossa-arte/ (repo público por decisão
+do autor).
 
-- Modelos prontos com miniatura (promoção, story, YouTube, igreja, ateliê, catálogo)
-  e formatos de redes sociais + tamanho personalizado, adaptando o conteúdo ao trocar
+## O que faz (v2.1.0)
+
+- **56 modelos prontos do dia a dia** em português, em 13 categorias com busca
+  (vendas, redes sociais, igreja, negócios, festa, comida, beleza, saúde,
+  serviços, educação, eventos, datas e social), com favoritos e recentes
+- **Meus modelos**: salvar a arte atual (página ou projeto inteiro) como modelo
+  próprio, usar, editar e salvar por cima, duplicar, renomear, excluir,
+  exportar e importar modelo em JSON
+- **Salvamento sempre**: toda alteração salva sozinha no aparelho (inclusive ao
+  trocar de aba/fechar), com status "Salvo ✓ HH:MM" e cópia de emergência
+- **Pasta no PC** (Chrome/Edge): escolher uma pasta do computador e cada
+  alteração grava o arquivo `<projeto>.nossa-arte.json` nela; abrir projetos da
+  pasta; reconexão com um clique ao reabrir (exigência de segurança do navegador)
+- **Modo PC consolidado** (a partir de 1024px): trilho de ferramentas + painel
+  ao lado, arte no centro, propriedades persistentes à direita, páginas embaixo
+  com miniaturas (reordenar arrastando, renomear com dois cliques), réguas,
+  grade e encaixe liga/desliga, zoom no canto, painéis recolhíveis e
+  redimensionáveis com estado lembrado
+- **Mouse e teclado de verdade**: menu de contexto (botão direito), Alt+arrastar
+  duplica, Shift+clique e retângulo (marquee) para seleção múltipla,
+  Ctrl+roda zoom no cursor, Espaço+arrastar move a vista, Ctrl+S salva agora,
+  Ctrl+G agrupa/desagrupa, Ctrl+0/Ctrl+1, ajuda de atalhos no botão "?"
+- **Barra de ações flutuante** sobre a seleção (celular e PC), agrupar elementos
+  para mover/redimensionar juntos, histórico com nome da ação
+  ("Desfazer: mover", "Desfazer: agrupar"…)
 - Formas, adesivos, texto com fontes/negrito/itálico/alinhamento, edição no lugar
-- Imagem na proporção original, com recorte e filtros; biblioteca de imagens do aparelho
-- Desenho livre com borracha, camadas, seleção múltipla, alinhar e distribuir
+- Imagem na proporção original, com recorte, filtros e **paleta de cores
+  extraída da foto**; biblioteca de imagens do aparelho
+- Desenho livre com borracha, camadas, alinhar e distribuir
 - **QR Code de verdade**, gerado no aparelho
-- Kit de marca: cores, logo e fonte
-- Exportação fiel ao que está na tela: PNG (1x/2x/3x, com fundo transparente),
-  JPG, WebP, SVG, PDF de todas as páginas, ZIP e backup do projeto
-- Páginas com miniatura, projetos salvos no aparelho, desfazer/refazer por projeto
-- Zoom com pinça e arrastar a vista, encaixe com guias, atalhos de teclado
-- 7 temas do editor
+- Kit de marca: cores, cores recentes, logo, fonte e **"Aplicar cores da marca
+  nesta página"** num clique
+- Exportação fiel ao que está na tela: PNG (1x/2x/3x, fundo transparente), JPG,
+  WebP, SVG, PDF de todas as páginas, ZIP, foto de perfil 1080×1080, capa
+  1640×924 e backup do projeto — nome do arquivo com a data
+- **PWA instalável e offline** (manifest, service worker, ícones) e **aviso de
+  nova versão**: o app confere `version.json` ao abrir, ao voltar para a aba e
+  a cada 30 min; havendo versão nova, mostra faixa com "Atualizar agora"
+  (salva antes e recarrega direto para a última) e "Depois"
+- 7 temas do editor, versão visível no topo e em Configurações
 
-## Estado
+## Diferenciais
 
-Simulador v2 publicado para validação em https://ederdandan.github.io/nossa-arte/
-(repo público por decisão do autor). Falta o pacote PWA instalável
-(manifest, service worker, ícones, atualização em um clique), termos/privacidade
-e a decisão sobre a hospedagem definitiva.
+Sem login e sem marca d'água; tudo no aparelho e offline depois de instalado;
+arquivo do projeto na pasta da própria pessoa no PC; modelos próprios editáveis
+e 56 modelos de nicho em português; grátis o que costuma ser pago em outros
+editores (fundo transparente, SVG, PDF, ZIP, redimensionar adaptando, kit de
+marca e QR real); exportação fiel.
+
+## Limitações honestas
+
+- Pasta de salvamento só no Chrome/Edge do computador (File System Access);
+  Firefox/Safari/celular salvam no aparelho e usam exportar backup
+- Sem biblioteca de fotos/elementos licenciados nem IA de nuvem — de propósito,
+  para continuar gratuito, local e sem login
+- Domínio próprio ainda não registrado; o endereço atual é o GitHub Pages
+
+## Desenvolvimento
+
+Fonte editável em `app-template.html` (placeholder `/*__QRCODE_LIB__*/`);
+`node build.js` injeta a biblioteca QR e gera `index.html`.
+Testes (Puppeteer + Chromium local): `node test-v2.js` (regressão),
+`node test-v21.js` (pasta mockada, meus modelos, 56 modelos, PWA offline,
+aviso de atualização) e `node test-pc.js` (modo PC, menu de contexto,
+Alt+arrastar, marquee, Ctrl+S na pasta mockada, painéis com memória,
+1024/1440/1920, celular). `npm test` roda os três.
+
+### Passo de release (obrigatório)
+
+1. Subir `APP_VERSION` em `app-template.html` **e** `version`/`notes` em
+   `version.json` juntos (é isso que dispara o aviso "nova versão disponível"
+   para quem já usa), e o nome do cache em `sw.js`
+2. `node build.js`, rodar os três testes até verde
+3. Commit + push para `main`; conferir o GitHub Pages servindo a versão nova
+   (`index.html` e `version.json`)
 
 ## Tecnologia
 

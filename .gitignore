@@ -4,3 +4,5 @@ dist/
 .DS_Store
 test-downloads/
 test-screenshots/
+test-screenshots-v21/
+test-screenshots-pc/

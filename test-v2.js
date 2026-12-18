@@ -38,7 +38,7 @@ function check(name, cond, detail = '') {
   const waitSaved = () => page.waitForFunction(
     () => document.getElementById('save-status').textContent.includes('Salvo'), { timeout: 8000 }).catch(() => {});
   const idbProjects = () => eval_(() => new Promise(res => {
-    const r = indexedDB.open('canvas-studio-v2', 1);
+    const r = indexedDB.open('canvas-studio-v2');
     r.onsuccess = () => {
       const q = r.result.transaction('projects').objectStore('projects').getAll();
       q.onsuccess = () => res(q.result.map(p => ({
@@ -544,7 +544,9 @@ function check(name, cond, detail = '') {
   await clickPanel('modelos'); await sleep(600);
   await shot('19-desktop-modelos');
   const drawerBox = await eval_(() => { const r = document.getElementById('drawer').getBoundingClientRect(); return { x: r.x, w: r.width }; });
-  check('painel à direita no desktop', drawerBox.x > 900, JSON.stringify(drawerBox));
+  check('painel da ferramenta à esquerda no PC (ao lado do trilho)', drawerBox.x >= 70 && drawerBox.x < 200, JSON.stringify(drawerBox));
+  const propsBox = await eval_(() => { const r = document.getElementById('props').getBoundingClientRect(); return { x: r.x, w: r.width, d: getComputedStyle(document.getElementById('props')).display }; });
+  check('propriedades persistentes à direita no PC', propsBox.d !== 'none' && propsBox.x > 900, JSON.stringify(propsBox));
   await eval_(() => document.getElementById('drawer-close').click()); await sleep(200);
   await clickElementByText('OFERTA TESTE', 0.18);
   await clickPanel('ajustes'); await sleep(500);
