@@ -9,7 +9,7 @@ servidor. Projetos, imagens e modelos ficam no aparelho de quem usa.
 Publicado em https://ederdandan.github.io/nossa-arte/ (repo público por decisão
 do autor).
 
-## O que faz (v2.1.0)
+## O que faz (v2.1.1)
 
 - **56 modelos prontos do dia a dia** em português, em 13 categorias com busca
   (vendas, redes sociais, igreja, negócios, festa, comida, beleza, saúde,
@@ -48,7 +48,12 @@ do autor).
   nova versão**: o app confere `version.json` ao abrir, ao voltar para a aba e
   a cada 30 min; havendo versão nova, mostra faixa com "Atualizar agora"
   (salva antes e recarrega direto para a última) e "Depois"
-- 7 temas do editor, versão visível no topo e em Configurações
+- **15 temas do editor** (claros e escuros: Dark Studio, Light Paper, Midnight
+  Indigo, Emerald Pro, Solar Warm, Cyber Neon, Minimal Cream, Rosa Suave,
+  Verde Menta, Lavanda, Areia, Oceano, Grafite, Pôr do Sol e Uva), pelo botão
+  **🎨 Tema** no topo ou em Configurações, com prévia de cores, troca imediata
+  e escolha salva no aparelho; no primeiro acesso segue o claro/escuro do
+  aparelho. Versão visível no topo e em Configurações
 
 ## Diferenciais
 
@@ -74,14 +79,15 @@ Testes (Puppeteer + Chromium local): `node test-v2.js` (regressão),
 `node test-v21.js` (pasta mockada, meus modelos, 56 modelos, PWA offline,
 aviso de atualização) e `node test-pc.js` (modo PC, menu de contexto,
 Alt+arrastar, marquee, Ctrl+S na pasta mockada, painéis com memória,
-1024/1440/1920, celular). `npm test` roda os três.
+1024/1440/1920, celular) e `node test-themes.js` (15 temas, contraste
+calculado, persistência, botão Tema no celular e no PC). `npm test` roda os quatro.
 
 ### Passo de release (obrigatório)
 
 1. Subir `APP_VERSION` em `app-template.html` **e** `version`/`notes` em
    `version.json` juntos (é isso que dispara o aviso "nova versão disponível"
    para quem já usa), e o nome do cache em `sw.js`
-2. `node build.js`, rodar os três testes até verde
+2. `node build.js`, rodar os testes até verde
 3. Commit + push para `main`; conferir o GitHub Pages servindo a versão nova
    (`index.html` e `version.json`)
 
