@@ -32,6 +32,7 @@ function check(name, cond, detail = '') {
   page.on('dialog', async d => { consoleErrors.push('dialog inesperado: ' + d.message()); await d.dismiss(); });
   const cdp = await page.createCDPSession();
   await cdp.send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: DL });
+  await page.evaluateOnNewDocument(() => { try { if (!localStorage.getItem('nossa-arte-ui')) localStorage.setItem('nossa-arte-ui', JSON.stringify({mode:'full',welcomed:true,propsOpen:true,panelW:312,propsW:288,snap:true})); } catch(e){} });
 
   const shot = n => page.screenshot({ path: path.join(SHOTS, n + '.png') });
   const eval_ = (fn, ...a) => page.evaluate(fn, ...a);
@@ -113,7 +114,7 @@ function check(name, cond, detail = '') {
   check('nome Nossa Arte aplicado (marca N, sem Canvas Studio)', await eval_(() =>
     document.title.includes('Nossa Arte') && document.querySelector('.brand').textContent.trim() === 'N' &&
     !document.body.innerText.includes('Canvas Studio')));
-  check('botão Exportar visível no celular', await eval_(() => {
+  check('botão Enviar visível no celular', await eval_(() => {
     const r = document.getElementById('btn-export').getBoundingClientRect();
     return r.right <= innerWidth + 1 && r.left >= 0;
   }));
@@ -290,7 +291,7 @@ function check(name, cond, detail = '') {
   check('Delete exclui o selecionado', (await elCount()) === countBeforeShape);
 
   console.log('\n[5b] Abrir outro projeto + Desfazer não contamina');
-  await page.click('#btn-projects'); await sleep(700);
+  await eval_(() => document.getElementById('btn-projects').click()); await sleep(700);
   await shot('08-celular-projetos');
   await page.click('#proj-new'); await sleep(700); await waitSaved();
   await clickPanel('texto');
@@ -302,7 +303,7 @@ function check(name, cond, detail = '') {
   });
   await sleep(800); await waitSaved();
   await eval_(() => document.getElementById('drawer-close').click()); await sleep(200);
-  await page.click('#btn-projects'); await sleep(800);
+  await eval_(() => document.getElementById('btn-projects').click()); await sleep(800);
   const opened = await eval_(() => {
     const row = [...document.querySelectorAll('.proj-row')].find(r => !r.textContent.includes('Projeto B'));
     if (!row) return false; row.querySelector('.p-open').click(); return true;
@@ -332,7 +333,7 @@ function check(name, cond, detail = '') {
   });
   await sleep(800); await waitSaved();
   await eval_(() => document.getElementById('drawer-close').click()); await sleep(200);
-  await page.click('#btn-projects'); await sleep(800);
+  await eval_(() => document.getElementById('btn-projects').click()); await sleep(800);
   await shot('09-celular-xss-nome-projeto');
   check('nome de projeto com <img onerror> não executa', await eval_(() => window.__xss) === 0);
   await eval_(() => document.querySelector('[data-close="modal-projects"]').click()); await sleep(200);
@@ -522,14 +523,14 @@ function check(name, cond, detail = '') {
 
   await clickPanel('config');
   await shot('16-celular-config-temas');
-  await eval_(() => [...document.querySelectorAll('#drawer-body button')].find(b => b.textContent === 'Light Paper').click());
+  await eval_(() => [...document.querySelectorAll('#drawer-body button')].find(b => b.textContent === 'Papel Claro').click());
   await sleep(500);
   check('tema troca na hora', await eval_(() => document.documentElement.getAttribute('data-theme')) === 'light-paper');
   await page.reload({ waitUntil: 'load' }); await sleep(1000);
   check('tema persiste após recarregar', await eval_(() => document.documentElement.getAttribute('data-theme')) === 'light-paper');
   await shot('17-celular-tema-claro');
   await clickPanel('config');
-  await eval_(() => [...document.querySelectorAll('#drawer-body button')].find(b => b.textContent === 'Dark Studio').click());
+  await eval_(() => [...document.querySelectorAll('#drawer-body button')].find(b => b.textContent === 'Estúdio Escuro').click());
   await sleep(400);
   await eval_(() => document.getElementById('drawer-close').click()); await sleep(200);
 

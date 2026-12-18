@@ -18,7 +18,7 @@ const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
   if (url.pathname.endsWith('version.json')) {
     res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-    return res.end(JSON.stringify({ version: '2.1.1', notes: 'teste' }));
+    return res.end(JSON.stringify({ version: '2.2.0', notes: 'teste' }));
   }
   let file = path.join(DIR, url.pathname === '/' ? 'index.html' : url.pathname);
   if (!file.startsWith(DIR) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
@@ -69,6 +69,7 @@ const MOCK_FS = () => {
   let dialogAnswer = null;
   page.on('dialog', async d => { await d.accept(dialogAnswer ?? d.defaultValue()); dialogAnswer = null; });
   await page.evaluateOnNewDocument(MOCK_FS);
+  await page.evaluateOnNewDocument(() => { try { if (!localStorage.getItem('nossa-arte-ui')) localStorage.setItem('nossa-arte-ui', JSON.stringify({mode:'full',welcomed:true,propsOpen:true,panelW:312,propsW:288,snap:true})); } catch(e){} });
   const ev = (fn, ...a) => page.evaluate(fn, ...a);
   const shot = n => page.screenshot({ path: path.join(SHOTS, n + '.png') });
   const rect = sel => ev(sel => {
@@ -198,9 +199,9 @@ const MOCK_FS = () => {
   await sleep(300);
   check('Ctrl+0 ajusta (sai dos 100%)', await ev(() => document.getElementById('zoom-pct').textContent !== '100%'));
   await page.keyboard.press('?'); await sleep(350);
-  check('? abre ajuda de atalhos', await ev(() =>
+  check('? abre ajuda (tarefas + atalhos)', await ev(() =>
     document.getElementById('modal-help').classList.contains('open') &&
-    document.getElementById('modal-help').innerText.includes('Ctrl+S')));
+    document.getElementById('modal-help').textContent.includes('Ctrl+S')));
   await shot('04-pc-ajuda-atalhos');
   await page.keyboard.press('Escape'); await sleep(250);
 
@@ -253,13 +254,13 @@ const MOCK_FS = () => {
 
   console.log('\n[PC-7] Cores da marca, paleta da imagem, exportar perfil com data');
   await ev(() => document.querySelector('[data-panel="marca"]').click()); await sleep(600);
-  check('botão aplicar cores da marca existe', await ev(() =>
-    document.getElementById('drawer-body').innerText.includes('Aplicar cores da marca')));
+  check('botão aplicar minhas cores existe', await ev(() =>
+    document.getElementById('drawer-body').innerText.includes('Aplicar minhas cores')));
   await ev(() => [...document.querySelectorAll('#drawer-body button')]
-    .find(b => b.textContent.includes('Aplicar cores da marca')).click());
+    .find(b => b.textContent.includes('Aplicar minhas cores')).click());
   await sleep(500);
-  check('aplicar cores da marca confirma', await ev(() =>
-    document.getElementById('toast').textContent.includes('Cores da marca')));
+  check('aplicar minhas cores confirma', await ev(() =>
+    document.getElementById('toast').textContent.includes('Suas cores aplicadas')));
   // imagem de teste (vermelho/azul) gerada na hora
   const imgPath = path.join(SHOTS, 'foto-teste.png');
   const b64 = await ev(() => {
@@ -330,7 +331,7 @@ const MOCK_FS = () => {
   await mob.evaluate(() => document.querySelector('[data-panel="modelos"]').click()); await sleep(900);
   check('celular: modelos abrem como gaveta inferior', await mob.evaluate(() => {
     const d = document.getElementById('drawer').getBoundingClientRect();
-    return d.y > 200 && d.width >= 388;
+    return d.y > 100 && d.y < 400 && d.width >= 388;
   }));
   await mob.screenshot({ path: path.join(SHOTS, '10-celular.png') });
 

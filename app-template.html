@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b0f19">
-<meta name="description" content="Nossa Arte — a arte é nossa. Editor gráfico local, sem login, sem marca d'água, exportação fiel. v2.1.1">
+<meta name="description" content="Nossa Arte — a arte é nossa. Editor gráfico local, sem login, sem marca d'água, exportação fiel. v2.2.0">
 <script>try{var _t=localStorage.getItem("nossa-arte-theme");if(_t&&/^[a-z-]+$/.test(_t))document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <script>if(/^https?:$/.test(location.protocol)){var _m=document.createElement("link");_m.rel="manifest";_m.href="manifest.webmanifest";document.head.appendChild(_m);}</script>
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -183,7 +183,7 @@ body.show-rulers .ruler{display:block}
 #ruler-y span{transform:rotate(-90deg);transform-origin:left top}
 body.space-pan .workspace{cursor:grab}
 body.space-pan .el-node{cursor:grab!important}
-.fav-star{position:absolute;top:6px;right:8px;font-size:16px;color:var(--muted);z-index:2;line-height:1;padding:2px}
+.fav-star{position:absolute;top:2px;right:2px;width:44px;height:44px;font-size:20px;color:var(--muted);z-index:2;line-height:1;padding:2px}
 .fav-star.on{color:#f59e0b}
 .card{position:relative}
 .card>span{display:block}
@@ -230,14 +230,136 @@ body.space-pan .el-node{cursor:grab!important}
 #btn-theme .theme-ico{font-size:14px;line-height:1}
 @media(max-width:639px){#btn-theme{flex-direction:column;gap:1px;padding:3px 6px;font-size:8px;line-height:1.1;height:38px}#btn-theme .theme-ico{font-size:15px}.topbar .btn{padding:0 8px}#project-name{padding:0 2px}}
 .diff-list{margin:0;padding-left:18px;font-size:12px;line-height:1.65;color:var(--text)}
+
+/* ===== v2.2: usabilidade para todas as idades ===== */
+.btn{min-height:44px;height:auto;padding-top:8px;padding-bottom:8px;font-size:13px}
+.icon-btn{width:44px;height:44px;font-size:17px}
+#props .btn,.drawer .btn{min-height:44px}
+.tpl-actions .btn{min-height:44px;font-size:12px}
+.chip{min-height:44px;height:auto;font-size:12px;flex-shrink:0}
+.chip.active,.btn.active,.tool.active,.zoom-pill button.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.mini{width:44px;height:44px}
+.zoom-pill button{min-height:44px;min-width:44px;font-size:12px}
+.page-thumb{font-size:12px;min-height:56px}
+.card{font-size:12px}.card .dim{font-size:12px;display:block}.card .tpl-nm{display:block}
+.label{font-size:12px}.section{font-size:12px}.hint{font-size:13px;line-height:1.5}
+.input,select.input,textarea.input{font-size:14px;min-height:44px}
+.input::placeholder{color:var(--muted);opacity:.9}
+.color{height:44px}input[type=range]{height:44px}
+.check{font-size:13px;min-height:44px}.check input{width:22px;height:22px}
+.layer-row .nm{font-size:13px;min-height:44px}
+.proj-row .meta b{font-size:13px}.proj-row .meta span{font-size:12px}
+.file-row .fn{font-size:12px}.folder-box .fname{font-size:13px}
+.kbd-list{font-size:13px}.kbd-list b{font-size:12px}
+#ctx-menu button{min-height:44px;font-size:13px}
+.ver{font-size:12px;padding:3px 7px}
+#save-status{font-size:12px}
+#project-name{font-size:14px;border-color:var(--border);background:var(--input)}
+.title-wrap{display:contents}
+#float-bar{flex-wrap:wrap;justify-content:center;width:min(560px,96vw);max-width:96vw;border-radius:16px;padding:5px;left:50%;bottom:10px;top:auto}
+#float-bar button{flex:1 1 30%;min-height:44px;min-width:44px;font-size:12px;padding:6px 10px}
+#update-banner{font-size:13px;white-space:normal}
+#update-banner .up-now,#update-banner .up-later{min-height:44px;font-size:12px;padding:8px 14px}
+#draw-banner button,#template-banner button{min-height:44px;font-size:12px;padding:8px 14px}
+.drawer{max-height:82dvh}
+.chip-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chip-row::-webkit-scrollbar{display:none}
+details.advanced{border:1px solid var(--border);border-radius:12px;padding:4px 12px;background:var(--panel2)}
+details.advanced summary{min-height:48px;display:flex;align-items:center;font-size:14px;font-weight:800;cursor:pointer}
+details.advanced .adv-body{display:flex;flex-direction:column;gap:12px;padding:8px 0 12px}
+.task-btn{width:100%;min-height:62px;justify-content:flex-start;text-align:left;padding:12px 16px;font-size:16px;font-weight:800;border-radius:14px;white-space:normal}
+.task-btn small{display:block;font-size:12px;font-weight:600;opacity:.85;margin-top:2px}
+#toast{display:flex;align-items:center;gap:10px;white-space:normal;text-align:left;font-size:13px;padding:8px 10px 8px 16px;border-radius:16px;pointer-events:none}
+#toast.show{pointer-events:auto}
+#toast .toast-action{background:var(--accent);color:var(--on-accent);min-height:44px;padding:8px 16px;border-radius:999px;font-size:13px;font-weight:800;flex-shrink:0}
+.tool{font-size:12px;height:60px;min-width:64px}
+.tool svg{width:22px;height:22px}
+#tool-more{display:none}
+@media(max-width:899px){
+ .tools{overflow-x:hidden;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ .tool{flex:1;min-width:0;height:62px}
+ .tool[data-panel="modelos"]{order:1}.tool[data-panel="texto"]{order:2}
+ .tool[data-panel="imagem"]{order:3}.tool[data-panel="elementos"]{order:4}
+ #tool-more{order:5;display:flex}
+ .tool[data-panel="desenho"],.tool[data-panel="qr"],.tool[data-panel="marca"],
+ .tool[data-panel="camadas"],.tool[data-panel="ajustes"],.tool[data-panel="config"]{display:none}
+ #btn-grid,#btn-snap{display:none}
+}
+@media(max-width:639px){
+ .app{grid-template-rows:62px 1fr auto auto}
+ .topbar{height:62px;gap:4px;padding:0 6px}
+ .brand,.ver,#btn-projects{display:none}
+ .title-wrap{display:flex;flex-direction:column;flex:1;min-width:0;gap:1px}
+ #project-name{flex:none;height:28px;min-width:0;width:100%;font-size:14px;padding:0 6px}
+ #save-status{font-size:12px;padding-left:6px}
+ #btn-undo{margin-right:2px}
+ #btn-theme{flex-direction:column;gap:0;padding:4px 8px;font-size:12px;height:50px;min-width:52px}
+ #btn-theme .theme-ico{font-size:16px}
+ #btn-export{min-height:50px;font-size:14px;padding:8px 12px}
+ .zoom-pill{top:8px}
+}
+.more-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.more-grid .btn{min-height:60px;font-size:14px;justify-content:flex-start;padding:10px 14px;text-align:left;white-space:normal}
+.help-item{border:1px solid var(--border);border-radius:12px;padding:4px 14px;background:var(--panel2)}
+.help-item summary{min-height:52px;display:flex;align-items:center;font-size:15px;font-weight:800;cursor:pointer}
+.help-item p{font-size:14px;line-height:1.55;color:var(--text);margin:4px 0 12px}
+.help-item .btn{margin-bottom:12px}
+#simple-home{display:none;position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;padding:20px 16px calc(24px + env(safe-area-inset-bottom))}
+#simple-home.open{display:block}
+.simple-inner{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.simple-head{display:flex;align-items:center;gap:12px}
+.simple-head .brand{width:48px;height:48px;font-size:22px;border-radius:14px;display:flex}
+.simple-head h1{font-size:24px;margin:0;line-height:1.15}
+.simple-head p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.simple-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.simple-grid{grid-template-columns:1fr 1fr}}
+.simple-task{min-height:104px;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;text-align:left;padding:14px;border-radius:16px;background:var(--panel);border:2px solid var(--border);font-size:16px;font-weight:800}
+.simple-task .ico{font-size:28px;line-height:1}
+.simple-task small{font-size:12px;font-weight:600;color:var(--muted)}
+.simple-task:hover{border-color:var(--accent)}
+.simple-foot{display:flex;flex-wrap:wrap;gap:8px}
+.simple-foot .btn{min-height:52px;font-size:14px;flex:1}
+#guided-bar{display:none;background:var(--panel);border-top:2px solid var(--accent);padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:32;flex-shrink:0}
+body.simple-mode #guided-bar{display:block}
+body.simple-mode .tools{display:none}
+body.simple-mode .zoom-pill{display:none}
+.guided-steps{font-size:13px;font-weight:800;color:var(--muted);margin:0 2px 6px}
+.guided-steps b{color:var(--accent)}
+.guided-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(min-width:1024px){.guided-row{grid-template-columns:repeat(6,1fr)}}
+.guided-row .btn{min-height:52px;font-size:14px;flex:1;white-space:normal}
+@media(min-width:1024px){
+ body.simple-mode .tools{display:none}
+ body.simple-mode #props{display:none!important}
+ #guided-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;width:min(880px,94vw);border:2px solid var(--accent);border-radius:16px;box-shadow:var(--shadow)}
+}
+#welcome{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));z-index:61;width:min(430px,94vw);background:var(--panel);border:2px solid var(--accent);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+#welcome.open{display:block}
+#welcome h2{margin:0 0 6px;font-size:18px}
+#welcome p{margin:0 0 14px;font-size:15px;line-height:1.5;color:var(--text)}
+#welcome .row .btn{min-height:52px;font-size:14px}
+body[data-fontscale="115"] .btn,body[data-fontscale="115"] .tool{font-size:15px}
+body[data-fontscale="115"] .hint,body[data-fontscale="115"] .label,body[data-fontscale="115"] .section{font-size:15px}
+body[data-fontscale="115"] .input,body[data-fontscale="115"] #project-name{font-size:16px}
+body[data-fontscale="115"] .card,body[data-fontscale="115"] .chip{font-size:14px}
+body[data-fontscale="115"] .drawer-head{font-size:17px}
+body[data-fontscale="115"] .btn,body[data-fontscale="115"] .icon-btn{min-height:48px}
+body[data-fontscale="130"] .btn,body[data-fontscale="130"] .tool{font-size:17px}
+body[data-fontscale="130"] .hint,body[data-fontscale="130"] .label,body[data-fontscale="130"] .section{font-size:17px}
+body[data-fontscale="130"] .input,body[data-fontscale="130"] #project-name{font-size:18px}
+body[data-fontscale="130"] .card,body[data-fontscale="130"] .chip{font-size:16px}
+body[data-fontscale="130"] .drawer-head{font-size:19px}
+body[data-fontscale="130"] .btn,body[data-fontscale="130"] .icon-btn{min-height:54px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}button:active{transform:none}}
+
 </style>
 </head>
 <body>
 <div class="app">
  <header class="topbar">
-  <div class="brand" aria-hidden="true" title="Nossa Arte — a arte é nossa">N</div><span class="ver" title="Nossa Arte v2.1.1">v2.1</span>
-  <input id="project-name" aria-label="Nome do projeto" value="Meu Design" maxlength="80">
-  <span id="save-status" role="status">…</span>
+  <div class="brand" aria-hidden="true" title="Nossa Arte — a arte é nossa">N</div><span class="ver" title="Nossa Arte v2.2.0">v2.1</span>
+  <div class="title-wrap"><input id="project-name" aria-label="Nome do projeto (toque para mudar)" title="✏️ Toque para mudar o nome do projeto" value="Minha arte" maxlength="80">
+  <span id="save-status" role="status">…</span></div>
   <button class="icon-btn" id="btn-undo" title="Desfazer (Ctrl+Z)" aria-label="Desfazer">↩</button>
   <button class="icon-btn" id="btn-redo" title="Refazer (Ctrl+Y)" aria-label="Refazer">↪</button>
   <button class="btn pc-only" id="btn-folder" title="Pasta de salvamento no PC">📁<span class="hide-sm"> Pasta</span></button>
@@ -245,7 +367,7 @@ body.space-pan .el-node{cursor:grab!important}
   <button class="btn" id="btn-projects" aria-label="Projetos">🗂<span class="hide-sm"> Projetos</span></button>
   <button class="icon-btn hide-sm" id="btn-help" title="Atalhos de teclado (?)" aria-label="Ajuda e atalhos">?</button>
   <button class="btn pc-only" id="btn-props-toggle" title="Mostrar/ocultar propriedades">Propriedades</button>
-  <button class="btn primary" id="btn-export">⬇<span class="hide-sm"> Exportar</span></button>
+  <button class="btn primary" id="btn-export" aria-label="Enviar ou salvar a arte">📤 Enviar<span class="hide-sm"> / Salvar</span></button>
  </header>
  <div class="main">
   <main class="workspace" id="workspace" aria-label="Área de edição">
@@ -255,19 +377,23 @@ body.space-pan .el-node{cursor:grab!important}
     <button id="zoom-in" aria-label="Aumentar zoom">+</button>
     <button id="zoom-fit">Ajustar</button>
     <button id="btn-grid" aria-pressed="false">Grade</button>
-    <button id="btn-snap" aria-pressed="true" class="active" title="Encaixe magnético nas bordas e centros">Encaixe</button>
+    <button id="btn-snap" aria-pressed="true" class="active" title="Ajuda a alinhar nas bordas e centros">Encaixe</button>
     <button id="btn-rulers" class="pc-only" aria-pressed="false" title="Réguas">Réguas</button>
    </div>
    <div class="ruler" id="ruler-corner"></div><div class="ruler" id="ruler-x"></div><div class="ruler" id="ruler-y"></div>
    <div id="marquee"></div>
    <div id="float-bar" role="toolbar" aria-label="Ações da seleção">
-    <button data-fb="dup" title="Duplicar (Ctrl+D)">⧉</button>
-    <button data-fb="up" title="Trazer para frente">↑</button>
-    <button data-fb="down" title="Enviar para trás">↓</button>
-    <button data-fb="lock" title="Bloquear/desbloquear">🔓</button>
-    <button data-fb="group" title="Agrupar/desagrupar (Ctrl+G)">⬚</button>
-    <button data-fb="more" title="Mais ajustes">•••</button>
-    <button data-fb="del" class="danger" title="Excluir (Delete)">🗑</button>
+    <button data-fb="edit" class="fb-text-only" title="Editar o texto">✏️ Editar texto</button>
+    <button data-fb="font" class="fb-text-only" title="Trocar a fonte">Fonte</button>
+    <button data-fb="color" class="fb-text-only" title="Trocar a cor">Cor</button>
+    <button data-fb="size" class="fb-text-only" title="Tamanho da letra">Tamanho</button>
+    <button data-fb="dup" title="Duplicar (Ctrl+D)">⧉ Duplicar</button>
+    <button data-fb="up" title="Trazer para frente">↑ Frente</button>
+    <button data-fb="down" title="Enviar para trás">↓ Trás</button>
+    <button data-fb="lock" title="Bloquear/desbloquear">🔓 Travar</button>
+    <button data-fb="group" title="Agrupar/desagrupar (Ctrl+G)">⬚ Agrupar</button>
+    <button data-fb="more" title="Mais ajustes">••• Mais</button>
+    <button data-fb="del" class="danger" title="Excluir (Delete)">🗑 Excluir</button>
    </div>
    <div id="viewport"><div id="artboard">
     <div id="elements"></div>
@@ -279,7 +405,7 @@ body.space-pan .el-node{cursor:grab!important}
      <div class="handle" data-h="sw"></div><div class="handle" data-h="se"></div>
     </div>
    </div></div>
-   <div id="empty-hint"><p><b>Prancheta em branco.</b><br>Comece por um modelo pronto ou adicione texto, forma e imagem.</p>
+   <div id="empty-hint"><p><b>Sua arte está em branco.</b><br>Comece por um modelo pronto ou adicione texto, forma e imagem.</p>
     <div class="row"><button class="btn primary" id="hint-templates">Ver modelos</button><button class="btn" id="hint-dismiss">Começar do zero</button></div></div>
    <textarea id="inline-editor" aria-label="Editar texto"></textarea>
    <div id="draw-banner"><span id="draw-banner-txt">Modo desenho</span><button id="btn-exit-draw">Concluir</button></div>
@@ -295,6 +421,46 @@ body.space-pan .el-node{cursor:grab!important}
   <button class="btn pc-only" id="page-right" title="Mover página para a direita">▶</button>
  </div>
  <nav class="tools" aria-label="Ferramentas" id="tools"></nav>
+ <div id="guided-bar" aria-label="Passo a passo">
+  <p class="guided-steps"><b>1</b> Escolher modelo &nbsp;→&nbsp; <b>2</b> Trocar texto e foto &nbsp;→&nbsp; <b>3</b> Enviar / Salvar</p>
+  <div class="guided-row">
+   <button class="btn" id="guided-models">🖼️ Modelos</button>
+   <button class="btn" id="guided-texts">✏️ Trocar textos</button>
+   <button class="btn" id="guided-photo">📷 Colocar foto</button>
+   <button class="btn primary" id="guided-send">📤 Enviar / Salvar</button>
+   <button class="btn" id="guided-home">🏠 Início</button>
+   <button class="btn" id="guided-full">Editor completo</button>
+  </div>
+ </div>
+</div>
+
+<div id="simple-home" role="dialog" aria-label="O que você quer fazer?">
+ <div class="simple-inner">
+  <div class="simple-head"><div class="brand" aria-hidden="true">N</div>
+   <div><h1>O que você quer fazer?</h1>
+   <p>Nossa Arte — a arte é nossa. Sem login, sem marca d'água e <b>salva sozinho</b> ✓</p></div></div>
+  <div class="simple-grid">
+   <button class="simple-task" data-task="promo"><span class="ico">🏷️</span>Post de promoção<small>oferta, preço e desconto</small></button>
+   <button class="simple-task" data-task="story"><span class="ico">📱</span>Story<small>para WhatsApp e Instagram</small></button>
+   <button class="simple-task" data-task="convite"><span class="ico">💌</span>Convite<small>festa, culto, evento</small></button>
+   <button class="simple-task" data-task="aniversario"><span class="ico">🎂</span>Aniversário<small>parabéns com foto e nome</small></button>
+   <button class="simple-task" data-task="zero"><span class="ico">⬜</span>Começar do zero<small>página em branco, do seu jeito</small></button>
+   <button class="simple-task" data-task="continuar"><span class="ico">▶️</span>Continuar meu projeto<small id="simple-continue-name">voltar para a arte que estava aberta</small></button>
+  </div>
+  <div class="simple-foot">
+   <button class="btn primary" id="simple-full">Abrir editor completo</button>
+   <button class="btn" id="simple-help">❓ Como faço para…?</button>
+   <button class="btn" id="simple-letters">🔠 Letras maiores</button>
+  </div>
+  <p class="hint" style="text-align:center">No modo simples você faz em 3 passos: escolher o modelo, trocar texto e foto, enviar. O editor completo continua a um toque, com tudo que ele tem.</p>
+ </div>
+</div>
+
+<div id="welcome" role="dialog" aria-label="Boas-vindas">
+ <h2 id="welcome-title">Bem-vindo ao Nossa Arte 👋</h2>
+ <p id="welcome-text"></p>
+ <div class="row"><button class="btn" id="welcome-skip">Pular</button>
+ <button class="btn primary" id="welcome-next">Entendi, próximo</button></div>
 </div>
 
 <div class="backdrop" id="backdrop"></div>
@@ -309,6 +475,48 @@ body.space-pan .el-node{cursor:grab!important}
 </aside>
 <div id="ctx-menu" role="menu" aria-label="Menu do elemento"></div>
 
+<div class="modal-overlay" id="modal-more"><div class="modal" role="dialog" aria-modal="true" aria-label="Mais ferramentas">
+ <div class="drawer-head"><span>Mais ferramentas</span><button class="icon-btn modal-close" data-close="modal-more" aria-label="Fechar">✕</button></div>
+ <div class="drawer-body">
+  <div class="more-grid">
+   <button class="btn" data-more-panel="desenho">✏️ Desenho livre</button>
+   <button class="btn" data-more-panel="qr">🔳 QR Code</button>
+   <button class="btn" data-more-panel="marca">🎨 Minhas cores e logo</button>
+   <button class="btn" data-more-panel="camadas">🧩 Partes da arte</button>
+   <button class="btn" data-more-panel="ajustes">🎚️ Ajustes do item</button>
+   <button class="btn" data-more-panel="config">⚙️ Configurações</button>
+   <button class="btn" id="more-projects">🗂️ Meus projetos</button>
+   <button class="btn" id="more-theme">🎨 Tema do editor</button>
+   <button class="btn" id="more-help">❓ Como faço para…?</button>
+   <button class="btn" id="more-letters">🔠 Letras maiores</button>
+   <button class="btn" id="more-simple">🏠 Modo simples</button>
+   <button class="btn" id="more-grid">▦ Grade liga/desliga</button>
+   <button class="btn" id="more-snap">🧲 Encaixe liga/desliga</button>
+   <button class="btn" id="more-fit">⛶ Ajustar arte na tela</button>
+  </div>
+  <div class="hint">Tudo que existia continua aqui — só ficou organizado para a barra de baixo caber sem esconder nada.</div>
+ </div></div></div>
+
+<div class="modal-overlay" id="modal-format"><div class="modal" role="dialog" aria-modal="true" aria-label="Começar do zero">
+ <div class="drawer-head"><span>Começar do zero — qual o tamanho?</span><button class="icon-btn modal-close" data-close="modal-format" aria-label="Fechar">✕</button></div>
+ <div class="drawer-body">
+  <div class="more-grid">
+   <button class="btn" data-format="1080x1080">⬜ Post quadrado<small>Instagram e Facebook</small></button>
+   <button class="btn" data-format="1080x1920">📱 Story alto<small>WhatsApp e Reels</small></button>
+   <button class="btn" data-format="1080x1350">🖼️ Post retrato<small>ocupa mais a tela</small></button>
+   <button class="btn" data-format="1640x924">🌅 Capa larga<small>Facebook e YouTube</small></button>
+  </div>
+  <div class="hint">Dá para mudar o tamanho depois, em Modelos → Formato da página.</div>
+ </div></div></div>
+
+<div class="modal-overlay" id="modal-guided-texts"><div class="modal" role="dialog" aria-modal="true" aria-label="Trocar os textos">
+ <div class="drawer-head"><span>✏️ Trocar os textos</span><button class="icon-btn modal-close" data-close="modal-guided-texts" aria-label="Fechar">✕</button></div>
+ <div class="drawer-body">
+  <div class="hint">Escreva nos campos grandes. A arte muda na hora e salva sozinha ✓</div>
+  <div id="guided-text-fields" style="display:flex;flex-direction:column;gap:12px"></div>
+  <button class="btn primary task-btn" id="guided-texts-done">Pronto — ver minha arte</button>
+ </div></div></div>
+
 <div class="modal-overlay" id="modal-themes"><div class="modal" role="dialog" aria-modal="true" aria-label="Tema do editor">
  <div class="drawer-head"><span>Tema do editor</span><button class="icon-btn modal-close" data-close="modal-themes" aria-label="Fechar">✕</button></div>
  <div class="drawer-body">
@@ -316,29 +524,55 @@ body.space-pan .el-node{cursor:grab!important}
   <div class="hint">A troca é imediata e a escolha fica salva neste aparelho. O tema muda só o editor — a sua arte não muda.</div>
  </div></div></div>
 
-<div class="modal-overlay" id="modal-help"><div class="modal" role="dialog" aria-modal="true" aria-label="Atalhos de teclado">
- <div class="drawer-head"><span>Atalhos e gestos</span><button class="icon-btn modal-close" data-close="modal-help" aria-label="Fechar">✕</button></div>
- <div class="drawer-body"><div class="kbd-list">
-  <b>Ctrl+S</b><span>Salvar agora (aparelho + pasta)</span>
-  <b>Ctrl+Z / Ctrl+Y</b><span>Desfazer / refazer</span>
-  <b>Ctrl+D</b><span>Duplicar seleção</span>
-  <b>Ctrl+C / Ctrl+V</b><span>Copiar / colar (imagem também)</span>
-  <b>Ctrl+G</b><span>Agrupar / desagrupar</span>
-  <b>Ctrl+A</b><span>Selecionar tudo da página</span>
-  <b>Delete</b><span>Excluir seleção</span>
-  <b>Setas</b><span>Mover 1px (Shift = 10px)</span>
-  <b>Ctrl+0 / Ctrl+1</b><span>Ajustar à tela / zoom 100%</span>
-  <b>Ctrl + roda</b><span>Zoom no cursor</span>
-  <b>Roda</b><span>Mover a vista</span>
-  <b>Espaço + arrastar</b><span>Mãozinha (mover a vista)</span>
-  <b>Alt + arrastar</b><span>Duplicar arrastando</span>
-  <b>Shift + clique</b><span>Seleção múltipla</span>
-  <b>Arrastar no fundo</b><span>Selecionar vários (retângulo)</span>
-  <b>Botão direito</b><span>Menu do elemento</span>
-  <b>Dois cliques</b><span>Editar texto na arte</span>
-  <b>Esc</b><span>Fechar painel / limpar seleção</span>
-  <b>?</b><span>Esta ajuda</span>
- </div><div class="hint">No celular: pinça dá zoom, arrastar o fundo move a vista e segurar um modelo aplica numa página nova.</div>
+<div class="modal-overlay" id="modal-help"><div class="modal" role="dialog" aria-modal="true" aria-label="Ajuda">
+ <div class="drawer-head"><span>❓ Como faço para…?</span><button class="icon-btn modal-close" data-close="modal-help" aria-label="Fechar">✕</button></div>
+ <div class="drawer-body">
+  <details class="help-item"><summary>…trocar um texto da arte?</summary>
+   <p>Toque no texto na arte. Aparece a barra com <b>Editar texto · Fonte · Cor · Tamanho</b>. Toque em <b>Editar texto</b>, escreva o novo e toque fora para terminar. No modo simples, use o botão <b>✏️ Trocar textos</b>, com campos grandes.</p>
+   <button class="btn" data-help-go="textos">Trocar textos agora</button></details>
+  <details class="help-item"><summary>…colocar minha foto?</summary>
+   <p>Toque em <b>Imagem</b> na barra de baixo (ou <b>📷 Colocar foto</b> no modo simples), escolha a foto do aparelho e arraste para o lugar. A foto fica só no seu aparelho.</p>
+   <button class="btn" data-help-go="imagem">Colocar foto agora</button></details>
+  <details class="help-item"><summary>…mandar a arte no WhatsApp?</summary>
+   <p>Toque no botão <b>📤 Enviar</b> no topo e depois em <b>Enviar pelo WhatsApp / compartilhar</b>. Escolha a pessoa ou o grupo e pronto. Também dá para <b>Salvar imagem</b> no aparelho.</p>
+   <button class="btn" data-help-go="enviar">Enviar / Salvar agora</button></details>
+  <details class="help-item"><summary>…usar um modelo pronto?</summary>
+   <p>Toque em <b>Modelos</b>, escolha um desenho bonito e toque nele. Depois é só trocar os textos e a foto. Se errar, o botão <b>↩ Desfazer</b> no topo volta atrás.</p>
+   <button class="btn" data-help-go="modelos">Ver modelos</button></details>
+  <details class="help-item"><summary>…salvar meu modelo para reusar?</summary>
+   <p>Em <b>Modelos</b>, desça até <b>⭐ Salvar como meu modelo</b>, dê um nome e salve. Ele fica em <b>Meus modelos</b>, para usar e alterar quando quiser.</p>
+   <button class="btn" data-help-go="modelos">Abrir Modelos</button></details>
+  <details class="help-item"><summary>…deixar as letras maiores?</summary>
+   <p>Toque em <b>Mais</b> na barra de baixo e em <b>🔠 Letras maiores</b>. Cada toque aumenta um pouco; a escolha fica salva.</p>
+   <button class="btn" data-help-go="letras">Aumentar as letras</button></details>
+  <details class="help-item"><summary>…mudar as cores do editor (tema)?</summary>
+   <p>Toque no botão <b>🎨 Tema</b> no topo e escolha um dos 15 temas, claros e escuros. Muda só o editor — sua arte não muda.</p>
+   <button class="btn" data-help-go="tema">Escolher tema</button></details>
+  <details class="help-item"><summary>…atualizar o aplicativo?</summary>
+   <p>Quando houver versão nova, aparece um aviso no topo com <b>Atualizar agora</b> — ele salva sua arte antes. Para conferir na hora: <b>Mais → Configurações → Buscar atualização</b>.</p>
+   <button class="btn" data-help-go="config">Abrir Configurações</button></details>
+  <details class="help-item"><summary>…salvar numa pasta do computador?</summary>
+   <p>No <b>Chrome ou Edge do computador</b>, toque em <b>📁 Pasta</b> no topo e escolha uma pasta sua: cada alteração grava o arquivo do projeto nela. No celular, tudo já salva sozinho no aparelho.</p></details>
+  <details class="advanced"><summary>Atalhos de teclado (computador)</summary><div class="adv-body">
+   <div class="kbd-list">
+    <b>Ctrl+S</b><span>Salvar agora (aparelho + pasta)</span>
+    <b>Ctrl+Z / Ctrl+Y</b><span>Desfazer / refazer</span>
+    <b>Ctrl+D</b><span>Duplicar seleção</span>
+    <b>Ctrl+C / Ctrl+V</b><span>Copiar / colar (imagem também)</span>
+    <b>Ctrl+G</b><span>Agrupar / desagrupar</span>
+    <b>Ctrl+A</b><span>Selecionar tudo da página</span>
+    <b>Delete</b><span>Excluir seleção</span>
+    <b>Setas</b><span>Mover 1px (Shift = 10px)</span>
+    <b>Ctrl+0 / Ctrl+1</b><span>Ajustar à tela / zoom 100%</span>
+    <b>Ctrl + roda</b><span>Zoom no cursor</span>
+    <b>Espaço + arrastar</b><span>Mãozinha (mover a vista)</span>
+    <b>Alt + arrastar</b><span>Duplicar arrastando</span>
+    <b>Botão direito</b><span>Menu do elemento</span>
+    <b>Dois cliques</b><span>Editar texto na arte</span>
+    <b>Esc</b><span>Fechar painel / limpar seleção</span>
+   </div>
+   <div class="hint">No celular: pinça dá zoom, arrastar o fundo move a vista e segurar um modelo aplica numa página nova.</div>
+  </div></details>
  </div></div></div>
 
 <div class="modal-overlay" id="modal-projects"><div class="modal" role="dialog" aria-modal="true" aria-label="Meus projetos">
@@ -351,26 +585,34 @@ body.space-pan .el-node{cursor:grab!important}
   <div class="hint" id="storage-info"></div>
  </div></div></div>
 
-<div class="modal-overlay" id="modal-export"><div class="modal" role="dialog" aria-modal="true" aria-label="Exportar">
- <div class="drawer-head"><span>Exportar</span><button class="icon-btn modal-close" data-close="modal-export" aria-label="Fechar">✕</button></div>
+<div class="modal-overlay" id="modal-export"><div class="modal" role="dialog" aria-modal="true" aria-label="Enviar ou salvar">
+ <div class="drawer-head"><span>📤 Enviar / Salvar</span><button class="icon-btn modal-close" data-close="modal-export" aria-label="Fechar">✕</button></div>
  <div class="drawer-body">
-  <div><div class="label"><span>Páginas</span></div>
-   <select class="input" id="exp-pages"><option value="current">Página atual</option><option value="all">Todas as páginas</option></select></div>
-  <div class="section">Imagem</div>
-  <div class="grid3">
-   <button class="btn" data-exp="png1">PNG 1x</button><button class="btn" data-exp="png2">PNG 2x</button><button class="btn" data-exp="png3">PNG 3x</button>
-   <button class="btn" data-exp="jpg">JPG</button><button class="btn" data-exp="webp">WebP</button><button class="btn" data-exp="zip">ZIP (todas)</button>
-  </div>
-  <label class="check"><input type="checkbox" id="exp-transparent"> Fundo transparente (PNG/WebP)</label>
-  <div><div class="label"><span>Qualidade JPG/WebP</span><span id="exp-q-lbl">92%</span></div>
-   <input type="range" id="exp-quality" min="40" max="100" value="92"></div>
-  <div class="section">Perfil e capa (recorte central)</div>
-  <div class="grid2"><button class="btn" data-exp="profile">Foto de perfil 1080×1080</button><button class="btn" data-exp="cover">Capa 1640×924</button></div>
-  <div class="section">Documento e vetor</div>
-  <div class="grid2"><button class="btn" data-exp="pdf">PDF (todas)</button><button class="btn" data-exp="svg">SVG</button></div>
-  <div class="divider"></div>
-  <div class="section">Backup do projeto</div>
-  <div class="grid2"><button class="btn" id="exp-json">Exportar backup</button><button class="btn" id="imp-json-btn">Importar backup</button></div>
+  <button class="btn primary task-btn" id="exp-whatsapp"><span>📲 Enviar pelo WhatsApp / compartilhar<small>manda a imagem direto para a pessoa ou grupo</small></span></button>
+  <button class="btn task-btn" id="exp-save-image"><span>🖼️ Salvar imagem no aparelho<small>guarda a imagem para usar onde quiser</small></span></button>
+  <button class="btn task-btn" id="exp-save-pdf"><span>📄 Salvar PDF para imprimir<small>todas as páginas, pronto para a impressora</small></span></button>
+  <details class="advanced" id="exp-advanced"><summary>Outras opções (formatos e qualidade)</summary><div class="adv-body">
+   <div><div class="label"><span>Quais páginas?</span></div>
+    <select class="input" id="exp-pages"><option value="current">Página atual</option><option value="all">Todas as páginas</option></select></div>
+   <div class="section">Imagem</div>
+   <div class="grid3">
+    <button class="btn" data-exp="png1">PNG 1x</button><button class="btn" data-exp="png2">PNG 2x</button><button class="btn" data-exp="png3">PNG 3x</button>
+    <button class="btn" data-exp="jpg">JPG</button><button class="btn" data-exp="webp">WebP</button><button class="btn" data-exp="zip">ZIP (todas)</button>
+   </div>
+   <div class="hint">PNG é a imagem mais nítida. JPG é menor para mandar. ZIP junta todas as páginas num arquivo só.</div>
+   <label class="check"><input type="checkbox" id="exp-transparent"> Fundo transparente (sem fundo, PNG/WebP)</label>
+   <div><div class="label"><span>Qualidade da imagem (JPG/WebP)</span><span id="exp-q-lbl">92%</span></div>
+    <input type="range" id="exp-quality" min="40" max="100" value="92"></div>
+   <div class="section">Foto de perfil e capa</div>
+   <div class="grid2"><button class="btn" data-exp="profile">Foto de perfil 1080×1080</button><button class="btn" data-exp="cover">Capa 1640×924</button></div>
+   <div class="section">Documento e desenho vetorial</div>
+   <div class="grid2"><button class="btn" data-exp="pdf">PDF (todas)</button><button class="btn" data-exp="svg">SVG</button></div>
+   <div class="hint">PDF serve para imprimir. SVG é o desenho em linhas, para quem trabalha com gráfica.</div>
+   <div class="divider"></div>
+   <div class="section">Cópia de segurança do projeto</div>
+   <div class="grid2"><button class="btn" id="exp-json">Exportar backup</button><button class="btn" id="imp-json-btn">Importar backup</button></div>
+   <div class="hint">O backup é um arquivo .json com o projeto inteiro, para guardar ou levar para outro aparelho. Importar abre esse arquivo aqui.</div>
+  </div></details>
   <input type="file" id="imp-json" accept=".json,application/json" hidden>
   <div class="hint">Tudo é gerado neste aparelho. Nada é enviado para servidor.</div>
  </div></div></div>
@@ -380,7 +622,7 @@ body.space-pan .el-node{cursor:grab!important}
  <div class="drawer-body">
   <img id="share-preview" alt="Prévia do arquivo exportado">
   <div class="hint" id="share-info" style="text-align:center"></div>
-  <div class="grid2"><button class="btn primary" id="share-download">⬇ Baixar</button><button class="btn" id="share-send">↗ Compartilhar</button></div>
+  <div class="grid2"><button class="btn primary" id="share-send">📲 Enviar / compartilhar</button><button class="btn" id="share-download">⬇ Baixar arquivo</button></div>
  </div></div></div>
 
 <div class="modal-overlay" id="modal-confirm"><div class="modal" role="alertdialog" aria-modal="true" aria-label="Confirmar">
@@ -397,7 +639,7 @@ body.space-pan .el-node{cursor:grab!important}
 <script>/*__QRCODE_LIB__*/</script>
 <script>
 "use strict";
-/* Nossa Arte v2.1.1. A arte é nossa. 100% local, zero CDN.
+/* Nossa Arte v2.2.0. A arte é nossa. 100% local, zero CDN.
    QR: qrcode-generator de Kazuhiko Arase (MIT), embutido acima. */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -405,7 +647,18 @@ const clamp=(v,a,b)=>Math.min(b,Math.max(a,Number.isFinite(+v)?+v:a));
 const uid=p=>p+"_"+Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
 const clone=o=>JSON.parse(JSON.stringify(o));
 let toastTimer=null;
-function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2200);}
+function toast(m,opts={}){
+ const t=$("toast");t.textContent="";
+ const span=document.createElement("span");span.textContent=m;t.appendChild(span);
+ if(opts.actionLabel&&opts.action){
+  const b=document.createElement("button");b.className="toast-action";b.textContent=opts.actionLabel;
+  b.onclick=()=>{t.classList.remove("show");clearTimeout(toastTimer);opts.action();};
+  t.appendChild(b);
+ }
+ t.classList.add("show");clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>t.classList.remove("show"),opts.ms||(opts.action?6000:2600));
+}
+function toastUndo(m){toast(m,{actionLabel:"Desfazer",action:()=>undo(),ms:6000});}
 let confirmResolve=null;
 function confirmDlg(title,text,yes="Confirmar"){$("confirm-title").textContent=title;$("confirm-text").textContent=text;$("confirm-yes").textContent=yes;$("modal-confirm").classList.add("open");return new Promise(r=>confirmResolve=r);}
 $("confirm-yes").onclick=()=>{$("modal-confirm").classList.remove("open");confirmResolve&&confirmResolve(true);};
@@ -416,13 +669,13 @@ document.querySelectorAll(".modal-overlay").forEach(m=>m.addEventListener("click
    As cores aqui são só a prévia do seletor; o tema de verdade vive nas
    variáveis CSS [data-theme] no topo do arquivo. */
 const THEMES=[
- ["dark-studio","Dark Studio","escuro","#0b0f19","#131926","#1b2333","#6366f1","#f1f5f9"],
- ["light-paper","Light Paper","claro","#eef2f7","#ffffff","#f1f5f9","#2563eb","#0f172a"],
- ["midnight-indigo","Midnight Indigo","escuro","#09061a","#120d2e","#1b1442","#8b5cf6","#ede9fe"],
- ["emerald-pro","Emerald Pro","escuro","#061412","#0b221e","#11302a","#10b981","#ecfdf5"],
- ["solar-warm","Solar Warm","escuro","#1c120d","#281a13","#36231a","#f97316","#fff7ed"],
- ["cyber-neon","Cyber Neon","escuro","#070510","#0f0b21","#181136","#ec4899","#e0f2fe"],
- ["minimal-cream","Minimal Cream","claro","#f5f0e8","#fffdf9","#f4eee4","#b45309","#2c2620"],
+ ["dark-studio","Estúdio Escuro","escuro","#0b0f19","#131926","#1b2333","#6366f1","#f1f5f9"],
+ ["light-paper","Papel Claro","claro","#eef2f7","#ffffff","#f1f5f9","#2563eb","#0f172a"],
+ ["midnight-indigo","Noite Índigo","escuro","#09061a","#120d2e","#1b1442","#8b5cf6","#ede9fe"],
+ ["emerald-pro","Verde Esmeralda","escuro","#061412","#0b221e","#11302a","#10b981","#ecfdf5"],
+ ["solar-warm","Sol Quente","escuro","#1c120d","#281a13","#36231a","#f97316","#fff7ed"],
+ ["cyber-neon","Neon","escuro","#070510","#0f0b21","#181136","#ec4899","#e0f2fe"],
+ ["minimal-cream","Creme","claro","#f5f0e8","#fffdf9","#f4eee4","#b45309","#2c2620"],
  ["rosa-suave","Rosa Suave","claro","#fdf2f5","#ffffff","#fbe7ee","#be185d","#3d1220"],
  ["verde-menta","Verde Menta","claro","#ecf8f1","#ffffff","#dcf2e4","#047857","#0d2b1a"],
  ["lavanda","Lavanda","claro","#f3f0fd","#ffffff","#e9e3fb","#6d28d9","#241243"],
@@ -534,14 +787,15 @@ function baseEl(props){
  return Object.assign({id:uid("el"),name:"",x:0,y:0,w:280,h:280,rotation:0,opacity:1,flipX:false,flipY:false,
   hidden:false,locked:false,groupId:null,radius:0,blur:0,shadow:false,color:"#6366f1"},props);
 }
+function defaultProjectName(){const d=new Date();return "Minha arte "+String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0");}
 const state={
- projectId:null,name:"Meu Design",pages:[blankPage()],pageIndex:0,
+ projectId:null,name:defaultProjectName(),pages:[blankPage()],pageIndex:0,
  selected:new Set(),zoom:.35,panX:0,panY:0,showGrid:false,
  drawMode:false,eraser:false,brushColor:"#111827",brushSize:10,
  panel:null,multiMode:false,hintDismissed:false,editingTemplateId:null,editingTemplateName:""
 };
 const isDesktop=()=>window.matchMedia("(min-width:1024px)").matches;
-const ui=(()=>{const d={panelW:312,propsW:288,propsOpen:true,showRulers:false,snap:true,lastPanel:null,panelOpen:false};
+const ui=(()=>{const d={panelW:312,propsW:288,propsOpen:true,showRulers:false,snap:true,lastPanel:null,panelOpen:false,mode:null,fontScale:100,welcomed:false};
  try{return Object.assign(d,JSON.parse(localStorage.getItem("nossa-arte-ui")||"{}"));}catch(e){return d;}})();
 function saveUi(){try{localStorage.setItem("nossa-arte-ui",JSON.stringify(ui));}catch(e){}}
 let brand={colors:["#6366f1","#ec4899","#10b981","#f59e0b","#0f172a","#ffffff"],logoId:null,font:0};
@@ -558,10 +812,10 @@ function elLabel(e){
 
 /* ---------- Histórico por projeto + salvamento ---------- */
 let history=[],redoStack=[],saveTimer=null,histTimer=null,dirtyHist=false,emergTimer=null,lastSavedAt=null;
-const APP_VERSION="2.1.1";
+const APP_VERSION="2.2.0";
 function fmtTime(ts){return new Date(ts).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});}
 function savedStatusText(){
- let t=lastSavedAt?("Salvo ✓ "+fmtTime(lastSavedAt)):"Salvo ✓";
+ let t=lastSavedAt?("Salvo sozinho ✓ "+fmtTime(lastSavedAt)):"Salvo sozinho ✓";
  if(folder.handle&&folder.permission==="granted"&&folder.lastOk)t+=" · pasta ✓";
  else if(folder.handle&&folder.permission!=="granted")t+=" · pasta: reconectar";
  return t;
@@ -790,11 +1044,15 @@ async function openFromFolder(fileHandle){
  toast("Aberto da pasta: "+state.name);
 }
 function fillFolderBox(box){
- const sig=[folderSupported(),folder.name||"",folder.permission].join("|");
+ const sig=[folderSupported(),folder.name||"",folder.permission,isDesktop()?"pc":"cel"].join("|");
  if(box.dataset.sig===sig&&box.childNodes.length)return;
  box.dataset.sig=sig;
  box.textContent="";
  const title=h(`<div class="section">📁 Pasta de salvamento (PC)</div>`);box.appendChild(title);
+ if(!folderSupported()&&!isDesktop()){
+  box.appendChild(h(`<div class="hint">📁 No <b>computador</b>, dá para salvar numa pasta sua (pasta de salvamento). Aqui no celular, tudo já <b>salva sozinho neste aparelho</b> ✓</div>`));
+  return;
+ }
  if(!folderSupported()){
   box.appendChild(h(`<div class="hint">Neste navegador o salvamento fica neste aparelho, automaticamente a cada alteração. No <b>Chrome ou Edge do computador</b> dá para escolher uma pasta sua e o arquivo do projeto fica salvo lá. Aqui, use <b>Exportar backup</b> quando quiser guardar uma cópia.</div>`));
   const b=h(`<button class="btn" style="width:100%">Exportar backup do projeto</button>`);
@@ -850,7 +1108,7 @@ function refreshFolderBoxes(){
  }
 }
 
-$("project-name").addEventListener("input",e=>{state.name=e.target.value.trim()||"Meu Design";scheduleSaveOnly();});
+$("project-name").addEventListener("input",e=>{state.name=e.target.value.trim()||defaultProjectName();scheduleSaveOnly();});
 
 /* ---------- Validação / saneamento (importação e abertura) ---------- */
 function num(v,a,b,d){const n=+v;return Number.isFinite(n)?clamp(n,a,b):d;}
@@ -1025,7 +1283,7 @@ function fitToScreen(){
 function zoom100(){
  const ab=curPage().artboard,r=ws.getBoundingClientRect();
  state.zoom=1;state.panX=(r.width-ab.width)/2;state.panY=(r.height-ab.height)/2;
- applyViewport();toast("Zoom 100% — Espaço+arrastar move a vista");
+ applyViewport();toast("Arte no tamanho real (100%)");
 }
 function zoomAt(factor,cx,cy){
  const r=ws.getBoundingClientRect();cx=cx??r.width/2;cy=cy??r.height/2;
@@ -1038,7 +1296,7 @@ $("zoom-pct").onclick=zoom100;
 $("zoom-fit").onclick=fitToScreen;
 $("btn-grid").onclick=()=>{state.showGrid=!state.showGrid;artboard.classList.toggle("show-grid",state.showGrid);applyViewport();};
 $("btn-snap").onclick=()=>{ui.snap=!ui.snap;saveUi();applyViewport();
- toast(ui.snap?"Encaixe ligado":"Encaixe desligado");};
+ toast(ui.snap?"Encaixe ligado — ajuda a alinhar":"Encaixe desligado");};
 $("btn-rulers").onclick=()=>{ui.showRulers=!ui.showRulers;saveUi();fitToScreen();
  toast(ui.showRulers?"Réguas ligadas":"Réguas desligadas");};
 ws.addEventListener("wheel",e=>{
@@ -1164,15 +1422,11 @@ function positionFloatBar(){
  const bar=$("float-bar");if(!bar)return;
  const b=selBounds();
  if(!b||state.drawMode){bar.classList.remove("visible");return;}
- const r=ws.getBoundingClientRect();
- const cx=state.panX+(b.x+b.w/2)*state.zoom;
- let top=state.panY+b.y*state.zoom-48;
- if(top<6)top=state.panY+(b.y+b.h)*state.zoom+10;
- bar.style.left=clamp(cx,110,Math.max(110,r.width-110))+"px";
- bar.style.top=clamp(top,6,Math.max(6,r.height-44))+"px";
- bar.classList.add("visible");
+ const one=selOne(),isText=!!(one&&one.type==="text");
+ bar.querySelectorAll(".fb-text-only").forEach(x=>x.style.display=isText?"":"none");
  const lockBtn=bar.querySelector('[data-fb="lock"]');
- if(lockBtn)lockBtn.textContent=selEls().some(e=>e.locked)?"🔒":"🔓";
+ if(lockBtn)lockBtn.textContent=selEls().some(e=>e.locked)?"🔒 Destravar":"🔓 Travar";
+ bar.classList.add("visible"); // faixa fixa acima da barra inferior: não cobre o item tocado
 }
 let thumbTimer=null;
 function renderPagesBar(){
@@ -1239,7 +1493,7 @@ function onElementPointerDown(ev,e){
   renderSelection();if(state.panel==="camadas")openPanel("camadas");refreshProps(true);return;
  }
  if(!state.selected.has(e.id))selectOnly(e.id);
- if(e.locked||selEls().some(x=>x.locked)){toast("Elemento bloqueado — desbloqueie em Camadas");return;}
+ if(e.locked||selEls().some(x=>x.locked)){toast("Item travado — destrave em Mais → Partes da arte");return;}
  if(ev.altKey){ // Alt+arrastar duplica e arrasta a cópia
   const copies=duplicateInPlace();
   if(!copies.length)return;
@@ -1536,7 +1790,7 @@ function deleteSelected(){
  if(s.some(e=>e.locked)){toast("Há elemento bloqueado na seleção — desbloqueie antes");return;}
  const ids=new Set(s.map(e=>e.id));
  curPage().elements=curPage().elements.filter(e=>!ids.has(e.id));
- state.selected.clear();renderAll();markDirty("now","excluir");toast("Excluído — Desfazer recupera");
+ state.selected.clear();renderAll();markDirty("now","excluir");toastUndo("Excluído.");
  if(state.panel&&state.panel!=="ajustes")openPanel(state.panel);refreshProps(true);
 }
 
@@ -2438,13 +2692,15 @@ const TOOLS=[
  ["imagem","Imagem",'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>'],
  ["desenho","Desenho",'<path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>'],
  ["qr","QR Code",'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/>'],
- ["marca","Marca",'<circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c2 0 2-1.6 1-2.6-.8-.9-.4-2.4 1-2.4h2A5.5 5.5 0 0 0 12 2z"/>'],
- ["camadas","Camadas",'<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/>'],
+ ["marca","Cores e logo",'<circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c2 0 2-1.6 1-2.6-.8-.9-.4-2.4 1-2.4h2A5.5 5.5 0 0 0 12 2z"/>'],
+ ["camadas","Partes",'<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/>'],
  ["ajustes","Ajustes",'<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>'],
  ["config","Config",'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/>']
 ];
 $("tools").innerHTML=TOOLS.map(([id,label,path])=>
  `<button class="tool" data-panel="${id}" aria-label="${label}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${path}</svg><span>${label}</span></button>`).join("");
+$("tools").insertAdjacentHTML("beforeend",
+ `<button class="tool" id="tool-more" aria-label="Mais ferramentas"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg><span>Mais</span></button>`);
 document.querySelectorAll("[data-panel]").forEach(b=>b.onclick=()=>{
  if(isDesktop()&&b.dataset.panel==="ajustes"){
   ui.propsOpen=!ui.propsOpen;saveUi();applyUi();refreshProps(true);
@@ -2505,7 +2761,7 @@ function openPanel(type){
  }
  state.panel=type;
  const titles={modelos:"Modelos e formatos",elementos:"Elementos",texto:"Texto",imagem:"Imagem",
-  desenho:"Desenho livre",qr:"QR Code de verdade",marca:"Kit de marca",camadas:"Camadas",
+  desenho:"Desenho livre",qr:"QR Code de verdade",marca:"Minhas cores e logo",camadas:"Partes da arte (frente e trás)",
   ajustes:"Ajustes",config:"Configurações"};
  $("drawer-title").textContent=titles[type]||"Painel";
  document.querySelectorAll("[data-panel]").forEach(b=>b.classList.toggle("active",b.dataset.panel===type));
@@ -2520,8 +2776,8 @@ function buildPanel(type,target){
  const add=node=>target.appendChild(node);
 
  if(type==="modelos"){
-  /* --- Salvar a arte atual como meu modelo --- */
-  add(h(`<div class="section">⭐ Salvar como meu modelo</div>`));
+  /* --- Salvar a arte atual como meu modelo (recolhido: modelos primeiro) --- */
+  const saveDetails=h(`<details class="advanced" id="tpl-save-details"><summary>⭐ Salvar como meu modelo</summary><div class="adv-body"></div></details>`);
   const saveBox=h(`<div style="display:flex;flex-direction:column;gap:8px">
    <input class="input" id="tpl-name" placeholder="Nome do modelo (ex.: Promoção da loja)" maxlength="60" aria-label="Nome do meu modelo">
    <div class="row">
@@ -2541,14 +2797,13 @@ function buildPanel(type,target){
    toast("Modelo “"+rec.name+"” salvo ✓");
    openPanel("modelos");
   };
-  add(saveBox);
-  add(h(`<div class="divider"></div>`));
+  saveDetails.querySelector(".adv-body").appendChild(saveBox);
 
   /* --- Busca + categorias (vale para os meus e os prontos) --- */
   const favs=getFavs(),recents=getRecents();
   const cats=["Todas",...(favs.length?["⭐ Favoritos"]:[]),...(recents.length?["Recentes"]:[]),
    ...new Set([...myTemplates.map(t=>t.category||"Meus"),...TEMPLATES.map(t=>t.cat)])];
-  let activeCat="Todas",query="";
+  let activeCat=(tplPreset&&tplPreset.cat)||"Todas",query=(tplPreset&&tplPreset.query)||"";tplPreset=null;
   const searchWrap=h(`<div style="display:flex;flex-direction:column;gap:8px">
    <input class="input" id="tpl-search" placeholder="Buscar modelo… (ex.: cardápio, aniversário)" aria-label="Buscar modelo">
    <div class="chip-row" id="tpl-cats"></div></div>`);
@@ -2556,7 +2811,7 @@ function buildPanel(type,target){
   const catRow=searchWrap.querySelector("#tpl-cats");
   const myBox=h(`<div style="display:flex;flex-direction:column;gap:10px"></div>`);
   const readyBox=h(`<div style="display:flex;flex-direction:column;gap:10px"></div>`);
-  add(myBox);add(readyBox);
+  add(readyBox);add(myBox);add(saveDetails);
 
   const match=(name,cat)=>(activeCat==="Todas"||cat===activeCat||
     (activeCat==="⭐ Favoritos"&&favs.includes(name))||
@@ -2569,7 +2824,7 @@ function buildPanel(type,target){
    const list=myTemplates.filter(t=>match(t.name,t.category||"Meus"));
    myBox.appendChild(h(`<div class="section">Meus modelos (${myTemplates.length})</div>`));
    if(!myTemplates.length)
-    myBox.appendChild(h(`<div class="hint">Você ainda não tem modelos seus. Monte uma arte e toque em <b>Salvar como meu modelo</b> aqui em cima — ou importe um modelo de arquivo.</div>`));
+    myBox.appendChild(h(`<div class="hint">Você ainda não tem modelos seus. Monte uma arte e toque em <b>⭐ Salvar como meu modelo</b> logo abaixo — ou importe um modelo de arquivo.</div>`));
    else if(!list.length)
     myBox.appendChild(h(`<div class="hint">Nenhum modelo seu nessa busca/categoria.</div>`));
    const grid=h(`<div class="grid2"></div>`);
@@ -2622,11 +2877,19 @@ function buildPanel(type,target){
    const imp=h(`<button class="btn" style="width:100%">⬆ Importar modelo de arquivo</button>`);
    imp.querySelector("button").onclick=()=>$("template-import").click();
    myBox.appendChild(imp);
+   myBox.appendChild(h(`<div class="hint">Importar é abrir um arquivo de modelo (.json) que alguém te mandou ou que você guardou.</div>`));
   }
   function renderReady(){
    readyBox.textContent="";
    let list=TEMPLATES.filter(t=>match(t.name,t.cat));
    if(activeCat==="Recentes")list=list.sort((a,b)=>recents.indexOf(a.name)-recents.indexOf(b.name));
+   else if(activeCat==="Todas"&&!query){
+    const pop=["Post Promo","Story / Reels","Aniversário","Convite de festa","Preço / Catálogo","Igreja / Culto","Cardápio do dia","Catálogo WhatsApp"];
+    list=list.slice().sort((a,b)=>{
+     const ia=pop.indexOf(a.name),ib=pop.indexOf(b.name);
+     return (ia<0?99:ia)-(ib<0?99:ib);
+    });
+   }
    readyBox.appendChild(h(`<div class="section">Modelos prontos do dia a dia (${list.length} de ${TEMPLATES.length})</div>`));
    if(!list.length)readyBox.appendChild(h(`<div class="hint">Nenhum modelo pronto nessa busca/categoria.</div>`));
    const grid=h(`<div class="grid2"></div>`);
@@ -2646,7 +2909,7 @@ function buildPanel(type,target){
     const star=document.createElement("span");
     star.className="fav-star"+(favs.includes(tpl.name)?" on":"");
     star.textContent=favs.includes(tpl.name)?"★":"☆";
-    star.title="Favoritar modelo";star.setAttribute("role","button");
+    star.title="Favoritar modelo (fica guardado nos Favoritos)";star.setAttribute("role","button");
     star.setAttribute("aria-label","Favoritar "+tpl.name);
     star.onclick=ev=>{ev.stopPropagation();toggleFav(tpl.name);openPanel("modelos");};
     b.appendChild(star);
@@ -2659,7 +2922,7 @@ function buildPanel(type,target){
     else paintThumb(c,tpl.make(),tpl.name);
    });
    readyBox.appendChild(grid);
-   readyBox.appendChild(h(`<div class="hint">Toque para aplicar nesta página. <b>Segure o toque</b> para aplicar numa página nova. Depois de alterar do seu jeito, salve como <b>seu modelo</b> aqui em cima.</div>`));
+   readyBox.appendChild(h(`<div class="hint">Toque para aplicar nesta página. <b>Segure o toque</b> para aplicar numa página nova. Depois de alterar do seu jeito, salve como <b>seu modelo</b> logo abaixo.</div>`));
   }
   function renderCats(){
    catRow.textContent="";
@@ -2672,6 +2935,7 @@ function buildPanel(type,target){
     catRow.appendChild(b);
    });
   }
+  searchWrap.querySelector("#tpl-search").value=query;
   searchWrap.querySelector("#tpl-search").addEventListener("input",e=>{
    query=e.target.value.trim();renderMy();renderReady();
   });
@@ -2745,10 +3009,10 @@ function buildPanel(type,target){
     prow.appendChild(b);
    });
    add(prow);
-   const savePal=h(`<button class="btn" style="width:100%">Salvar estas cores no kit de marca</button>`);
+   const savePal=h(`<button class="btn" style="width:100%">Salvar estas cores nas minhas cores</button>`);
    savePal.querySelector("button").onclick=()=>{
     lastPalette.forEach(hex=>{if(!brand.colors.includes(hex))brand.colors.push(hex);});
-    saveBrand();toast("Cores salvas no kit de marca ✓");
+    saveBrand();toast("Cores salvas ✓");
    };
    add(savePal);
   }
@@ -2831,10 +3095,10 @@ function buildPanel(type,target){
  }
 
  if(type==="marca"){
-  const applyBrand=h(`<button class="btn primary" style="width:100%;height:42px">✨ Aplicar cores da marca nesta página</button>`);
+  const applyBrand=h(`<button class="btn primary" style="width:100%;height:42px">✨ Aplicar minhas cores nesta página</button>`);
   applyBrand.querySelector("button").onclick=applyBrandColors;
   add(applyBrand);
-  add(h(`<div class="hint">Troca as cores principais da arte (fundo e elementos) pela paleta da sua marca, num clique. Dá para desfazer.</div>`));
+  add(h(`<div class="hint">Troca as cores principais da arte (fundo e elementos) pelas suas cores salvas, num clique. Dá para desfazer.</div>`));
   const recents=getRecentColors();
   if(recents.length){
    add(h(`<div class="section">Cores recentes</div>`));
@@ -2847,7 +3111,7 @@ function buildPanel(type,target){
    });
    add(rrow);
   }
-  add(h(`<div class="section">Paleta da marca</div>
+  add(h(`<div class="section">Minhas cores salvas</div>
    <div class="hint">Toque numa cor para aplicar ao elemento selecionado (ou ao fundo). Segure para excluir.</div>`));
   const grid=h(`<div class="chip-row"></div>`);
   brand.colors.forEach(hex=>{
@@ -2858,17 +3122,17 @@ function buildPanel(type,target){
     else{curPage().artboard.bgType="solid";curPage().artboard.bgColor=hex;renderAll();markDirty("now");toast("Cor aplicada ao fundo");}
    };
    b.oncontextmenu=async ev=>{ev.preventDefault();
-    if(await confirmDlg("Excluir cor?","Remove "+hex+" do kit de marca.","Excluir")){
+    if(await confirmDlg("Excluir cor?","Remove "+hex+" das suas cores salvas.","Excluir")){
      brand.colors=brand.colors.filter(c=>c!==hex);saveBrand();openPanel("marca");}};
    grid.appendChild(b);
   });
   add(grid);
   const addColor=h(`<div class="row"><input type="color" class="color" id="brand-new" value="#10b981" style="flex:0 0 64px">
-   <button class="btn primary" id="brand-add">Salvar cor na marca</button></div>`);
+   <button class="btn primary" id="brand-add">Salvar cor</button></div>`);
   addColor.querySelector("#brand-add").onclick=()=>{
    const c=addColor.querySelector("#brand-new").value;
    if(brand.colors.includes(c)){toast("Cor já está na paleta");return;}
-   brand.colors.push(c);saveBrand();openPanel("marca");toast("Cor salva no kit");
+   brand.colors.push(c);saveBrand();openPanel("marca");toast("Cor salva ✓");
   };
   add(addColor);
   add(h(`<div class="divider"></div><div class="section">Logo</div>`));
@@ -2922,7 +3186,7 @@ function buildPanel(type,target){
     <button class="mini" data-a="del" title="Excluir" aria-label="Excluir" style="color:var(--danger)">✕</button></div>`);
    row.querySelector(".nm").onclick=()=>{selectOnly(e.id);openPanel("camadas");};
    row.querySelector(".nm").ondblclick=()=>{
-    const n=prompt("Nome da camada:",elLabel(e));
+    const n=prompt("Nome desta parte da arte:",elLabel(e));
     if(n!==null){e.name=n.trim().slice(0,60);markDirty("now");openPanel("camadas");}
    };
    row.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{
@@ -2932,7 +3196,7 @@ function buildPanel(type,target){
     if(a==="del"){
      if(e.locked){toast("Desbloqueie antes de excluir");return;}
      curPage().elements=curPage().elements.filter(x=>x.id!==e.id);
-     state.selected.delete(e.id);renderAll();markDirty("now");toast("Excluído — Desfazer recupera");
+     state.selected.delete(e.id);renderAll();markDirty("now");toastUndo("Excluído.");
     }
     if(a==="up"||a==="down")moveLayer(e.id,a==="up"?1:-1);
     openPanel("camadas");
@@ -2949,19 +3213,19 @@ function buildPanel(type,target){
    const ab=curPage().artboard;
    add(h(`<div class="section">Fundo da página</div>`));
    const row=h(`<div class="grid2"><button class="btn ${ab.bgType==="solid"?"active":""}" id="bg-solid">Cor sólida</button>
-    <button class="btn ${ab.bgType==="gradient"?"active":""}" id="bg-grad">Gradiente</button></div>`);
+    <button class="btn ${ab.bgType==="gradient"?"active":""}" id="bg-grad">Duas cores</button></div>`);
    row.querySelector("#bg-solid").onclick=()=>{ab.bgType="solid";renderAll();markDirty("now");openPanel("ajustes");};
    row.querySelector("#bg-grad").onclick=()=>{ab.bgType="gradient";renderAll();markDirty("now");openPanel("ajustes");};
    add(row);
    if(ab.bgType==="solid")add(colorField("Cor de fundo",ab.bgColor,v=>{ab.bgColor=v;renderArtboard();markDirty("debounce");}));
    else{
     const g=h(`<div class="grid2"></div>`);
-    g.appendChild(colorField("Início",ab.bgGradStart,v=>{ab.bgGradStart=v;renderArtboard();markDirty("debounce");}));
-    g.appendChild(colorField("Fim",ab.bgGradEnd,v=>{ab.bgGradEnd=v;renderArtboard();markDirty("debounce");}));
+    g.appendChild(colorField("Cor 1",ab.bgGradStart,v=>{ab.bgGradStart=v;renderArtboard();markDirty("debounce");}));
+    g.appendChild(colorField("Cor 2",ab.bgGradEnd,v=>{ab.bgGradEnd=v;renderArtboard();markDirty("debounce");}));
     add(g);
-    add(slider("Ângulo",0,360,1,ab.bgGradAngle,v=>v+"°",v=>{ab.bgGradAngle=v;renderArtboard();markDirty("debounce");}));
+    add(slider("Direção das cores",0,360,1,ab.bgGradAngle,v=>v+"°",v=>{ab.bgGradAngle=v;renderArtboard();markDirty("debounce");}));
    }
-   const abBtn=h(`<button class="btn primary" style="width:100%">✨ Aplicar cores da marca nesta página</button>`);
+   const abBtn=h(`<button class="btn primary" style="width:100%">✨ Aplicar minhas cores nesta página</button>`);
    abBtn.querySelector("button").onclick=applyBrandColors;add(abBtn);
    add(h(`<div class="hint">${isDesktop()?"Clique num elemento para editar aqui. Arrastar no fundo seleciona vários; Espaço+arrastar move a vista; Ctrl+roda dá zoom.":"Toque num elemento para editar. Arraste o fundo para mover a vista; pinça ou Ctrl+roda dá zoom."}</div>`));
   }else if(!one){
@@ -2973,13 +3237,13 @@ function buildPanel(type,target){
    row.querySelector("#m-group").onclick=()=>toggleGroup();
    row.querySelector("#m-lock").onclick=()=>{toggleLockSelected();refreshProps(true);};
    add(row);
-   add(h(`<div class="hint">Arraste para mover junto; as alças redimensionam a seleção inteira. Alinhar e distribuir ficam em Camadas.</div>`));
+   add(h(`<div class="hint">Arraste para mover junto; as alças redimensionam a seleção inteira. Alinhar e distribuir ficam em Partes da arte (Mais → Partes).</div>`));
   }else{
    const e=one;
-   if(e.locked)add(h(`<div class="hint" style="color:var(--danger);font-weight:700">🔒 Elemento bloqueado. Desbloqueie em Camadas para editar.</div>`));
+   if(e.locked)add(h(`<div class="hint" style="color:var(--danger);font-weight:700">🔒 Item travado. Destrave em Partes da arte para editar.</div>`));
    const row=h(`<div class="grid2"><button class="btn" id="e-dup">Duplicar</button><button class="btn danger" id="e-del">Excluir</button>
     <button class="btn" id="e-flipx">Espelhar ↔</button><button class="btn" id="e-flipy">Espelhar ↕</button>
-    <button class="btn" id="e-up">Camada ↑</button><button class="btn" id="e-down">Camada ↓</button>
+    <button class="btn" id="e-up">Mais para frente ↑</button><button class="btn" id="e-down">Mais para trás ↓</button>
     <button class="btn" id="e-lock">${e.locked?"🔓 Desbloquear":"🔒 Bloquear"}</button>
     <button class="btn" id="e-front">Para a frente</button></div>`);
    row.querySelector("#e-dup").onclick=()=>{duplicateSelected();openPanel("ajustes");};
@@ -3061,7 +3325,29 @@ function buildPanel(type,target){
  }
 
  if(type==="config"){
-  add(h(`<div class="section">Tema do editor (${THEMES.length} temas)</div>
+  add(h(`<div class="section">Facilidade de uso</div>`));
+  const easy=h(`<div style="display:flex;flex-direction:column;gap:8px">
+   <div class="grid3" role="group" aria-label="Tamanho das letras">
+    <button class="btn" data-letters="100">Letras normais</button>
+    <button class="btn" data-letters="115">Letras grandes</button>
+    <button class="btn" data-letters="130">Letras enormes</button>
+   </div>
+   <div class="grid2">
+    <button class="btn" id="cfg-simple">🏠 Modo simples</button>
+    <button class="btn" id="cfg-full">Editor completo</button>
+   </div>
+   <button class="btn" id="cfg-help2" style="width:100%">❓ Como faço para…? (ajuda)</button>
+  </div>`);
+  easy.querySelectorAll("[data-letters]").forEach(b=>{
+   b.classList.toggle("active",+b.dataset.letters===ui.fontScale);
+   b.onclick=()=>{ui.fontScale=+b.dataset.letters;saveUi();applyFontScale();openPanel("config");
+    toast("Letras: "+b.textContent.replace("Letras ","")+" ✓");};
+  });
+  easy.querySelector("#cfg-simple").onclick=()=>{closePanel();setMode("simple",true);};
+  easy.querySelector("#cfg-full").onclick=()=>{setMode("full");closePanel();toast("Editor completo");};
+  easy.querySelector("#cfg-help2").onclick=()=>$("modal-help").classList.add("open");
+  add(easy);
+  add(h(`<div class="divider"></div><div class="section">Tema do editor (${THEMES.length} temas)</div>
    <div class="hint">Toque num tema para aplicar na hora. Também dá pelo botão <b>🎨 Tema</b> no topo.</div>`));
   const grid=document.createElement("div");grid.className="theme-grid";
   renderThemeGrid(grid);add(grid);
@@ -3074,7 +3360,7 @@ function buildPanel(type,target){
     <li><b>Tudo no seu aparelho</b> — projetos, imagens e modelos não vão para servidor nenhum; funciona offline depois de instalado.</li>
     <li><b>Arquivo seu, na sua pasta</b> — no PC, cada alteração grava o projeto na pasta que você escolher.</li>
     <li><b>Seus modelos</b> — crie, altere e reuse os seus, além de ${TEMPLATES.length} modelos prontos do dia a dia em português.</li>
-    <li><b>Grátis o que costuma ser pago</b> — fundo transparente, SVG, PDF de todas as páginas, ZIP, redimensionar adaptando, kit de marca e QR Code de verdade.</li>
+    <li><b>Grátis o que costuma ser pago</b> — fundo transparente, SVG, PDF de todas as páginas, ZIP, redimensionar adaptando, minhas cores e logo e QR Code de verdade.</li>
     <li><b>Exportação fiel</b> — o arquivo sai igual ao que está na tela.</li>
    </ul>`));
   add(h(`<div class="divider"></div><div class="section">Aplicativo</div>`));
@@ -3120,7 +3406,7 @@ function buildPanel(type,target){
 }
 function moveLayer(id,dir){
  const els=curPage().elements,i=els.findIndex(e=>e.id===id),t=i+dir;
- if(i<0||t<0||t>=els.length){toast("Limite da pilha de camadas");return;}
+ if(i<0||t<0||t>=els.length){toast("Já está no limite da frente/trás");return;}
  const[item]=els.splice(i,1);els.splice(t,0,item);
  renderAll();markDirty("now");
 }
@@ -3179,7 +3465,7 @@ $("image-input").addEventListener("change",async e=>{
 });
 $("logo-input").addEventListener("change",async e=>{
  const f=e.target.files[0];e.target.value="";if(!f)return;
- try{const rec=await fileToImageRecord(f);brand.logoId=rec.id;saveBrand();openPanel("marca");toast("Logo salva no kit de marca");}
+ try{const rec=await fileToImageRecord(f);brand.logoId=rec.id;saveBrand();openPanel("marca");toast("Logo salva ✓");}
  catch(err){toast("Não consegui abrir o logo");}
 });
 ws.addEventListener("dragover",e=>e.preventDefault());
@@ -3215,7 +3501,7 @@ $("page-del").onclick=async()=>{
  if(!await confirmDlg("Excluir página?","Apaga a página atual e tudo nela. Dá para desfazer.","Excluir"))return;
  state.pages.splice(state.pageIndex,1);
  state.pageIndex=Math.max(0,state.pageIndex-1);
- state.selected.clear();fitToScreen();renderAll();markDirty("now");toast("Página excluída");
+ state.selected.clear();fitToScreen();renderAll();markDirty("now");toastUndo("Página excluída.");
 };
 
 function movePage(from,to){
@@ -3237,9 +3523,10 @@ async function openProjects(){
  renderProjectsList();
  try{
   const est=await navigator.storage?.estimate?.();
-  $("storage-info").textContent=est&&est.usage!==undefined
-   ?`Espaço usado neste aparelho: ${(est.usage/1048576).toFixed(1)} MB${est.quota?" de ~"+Math.round(est.quota/1048576)+" MB disponíveis":""}. Exporte backups dos projetos importantes.`
-   :"Projetos e imagens ficam neste aparelho. Exporte backups dos projetos importantes.";
+  const quaseCheio=est&&est.quota&&est.usage/est.quota>.8;
+  $("storage-info").textContent=quaseCheio
+   ?"⚠️ O espaço deste aparelho está quase cheio. Exporte uma cópia de segurança dos projetos importantes e apague os que não usa mais."
+   :"Seus projetos ficam neste aparelho, salvos sozinhos ✓ Exporte uma cópia de segurança dos mais importantes.";
  }catch(e){}
 }
 $("btn-projects").onclick=openProjects;
@@ -3280,7 +3567,7 @@ async function renderProjectsList(){
    await Store.del("projects",p.id);
    if(p.id===state.projectId){
     // projeto aberto excluído: começa um novo em branco, sem ressuscitar o apagado
-    state.projectId=uid("proj");state.name="Meu Design";state.pages=[blankPage()];state.pageIndex=0;
+    state.projectId=uid("proj");state.name=defaultProjectName();state.pages=[blankPage()];state.pageIndex=0;
     state.selected.clear();$("project-name").value=state.name;resetHistory();fitToScreen();renderAll();scheduleSaveOnly();
    }
    renderProjectsList();toast("Projeto excluído");
@@ -3290,7 +3577,7 @@ async function renderProjectsList(){
 }
 async function newProject(fromTemplate){
  await saveProject();
- state.projectId=uid("proj");state.name="Meu Design";state.pages=[blankPage()];state.pageIndex=0;
+ state.projectId=uid("proj");state.name=defaultProjectName();state.pages=[blankPage()];state.pageIndex=0;
  state.selected.clear();state.hintDismissed=false;$("project-name").value=state.name;
  resetHistory();fitToScreen();renderAll();scheduleSaveOnly();
  $("modal-projects").classList.remove("open");
@@ -3357,7 +3644,7 @@ async function extractPalette(rec){
 }
 function applyBrandColors(){
  const cols=(brand.colors||[]).filter(c=>/^#[0-9a-f]{6}$/i.test(c));
- if(cols.length<2){toast("Salve pelo menos 2 cores no kit de marca primeiro");return;}
+ if(cols.length<2){toast("Salve pelo menos 2 cores em Minhas cores e logo primeiro");return;}
  const page=curPage(),ab=page.artboard;
  if(ab.bgType==="gradient"){ab.bgGradStart=cols[0];ab.bgGradEnd=cols[1];}
  else ab.bgColor=cols[cols.length-1];
@@ -3374,8 +3661,8 @@ function applyBrandColors(){
    e.color=map.get(e.color.toLowerCase());changed++;
   }
  });
- renderAll();markDirty("now","cores da marca");refreshProps(true);
- toast("Cores da marca aplicadas ("+changed+" elemento(s)) — Desfazer volta");
+ renderAll();markDirty("now","aplicar minhas cores");refreshProps(true);
+ toast("Suas cores aplicadas ("+changed+" elemento(s)) — Desfazer volta");
 }
 function toggleLockSelected(){
  const s=selEls();if(!s.length)return;
@@ -3461,9 +3748,178 @@ $("float-bar").addEventListener("click",ev=>{
  if(act==="down"&&one)moveLayer(one.id,-1);
  if(act==="lock"){toggleLockSelected();refreshProps(true);}
  if(act==="group")toggleGroup();
+ if(act==="edit"&&one&&one.type==="text")openInlineEditor(one);
+ if(act==="font"||act==="color"||act==="size")focusAjuste(act);
  if(act==="more"){if(isDesktop()){ui.propsOpen=true;saveUi();applyUi();refreshProps(true);}
   else openPanel("ajustes");}
  positionFloatBar();
+});
+
+
+/* ---------- v2.2: modo simples/guiado, letras maiores, ajuda ---------- */
+let tplPreset=null;
+function applyFontScale(){
+ document.body.dataset.fontscale=ui.fontScale>100?String(ui.fontScale):"";
+}
+function cycleLetters(){
+ ui.fontScale=ui.fontScale>=130?100:ui.fontScale>=115?130:115;
+ saveUi();applyFontScale();
+ toast(ui.fontScale===115?"Letras grandes ✓":ui.fontScale===130?"Letras enormes ✓":"Letras no tamanho normal");
+ fitToScreen();
+}
+function showSimpleHome(){
+ const el=$("simple-continue-name");
+ if(el)el.textContent="“"+state.name+"” — salva sozinha ✓";
+ $("simple-home").classList.add("open");
+}
+function hideSimpleHome(){$("simple-home").classList.remove("open");}
+function setMode(mode,home=false){
+ ui.mode=mode;saveUi();
+ document.body.classList.toggle("simple-mode",mode==="simple");
+ if(mode==="simple"&&home)showSimpleHome();else hideSimpleHome();
+ applyUi();requestAnimationFrame(fitToScreen);
+}
+function enterEditor(){
+ hideSimpleHome();
+ requestAnimationFrame(fitToScreen);
+ if(ui.mode==="full"&&!ui.welcomed)setTimeout(showWelcome,450);
+}
+const WELCOME_STEPS=[
+ ["Bem-vindo ao Nossa Arte 👋","Toque num <b>modelo pronto</b> para começar bonito, ou monte do zero. Não tenha medo de errar: tudo <b>salva sozinho</b> e o botão ↩ <b>Desfazer</b> volta atrás."],
+ ["Trocar texto e foto ✏️📷","Toque num texto da arte para mudar as palavras, a fonte e a cor. Para pôr sua foto, toque em <b>Imagem</b> na barra de baixo."],
+ ["Enviar quando terminar 📤","Toque em <b>Enviar</b> no topo para mandar no <b>WhatsApp</b> ou salvar a imagem no aparelho. É isso — a arte é nossa!"]
+];
+let welcomeStep=0;
+function showWelcome(){
+ welcomeStep=0;renderWelcome();$("welcome").classList.add("open");
+}
+function renderWelcome(){
+ const [t,x]=WELCOME_STEPS[welcomeStep];
+ $("welcome-title").textContent=t;$("welcome-text").innerHTML=x;
+ $("welcome-next").textContent=welcomeStep>=WELCOME_STEPS.length-1?"Começar a criar ✓":"Entendi, próximo";
+}
+function endWelcome(){ui.welcomed=true;saveUi();$("welcome").classList.remove("open");}
+$("welcome-next").onclick=()=>{
+ if(welcomeStep>=WELCOME_STEPS.length-1)endWelcome();
+ else{welcomeStep++;renderWelcome();}
+};
+$("welcome-skip").onclick=endWelcome;
+document.querySelectorAll("[data-task]").forEach(b=>b.onclick=()=>{
+ const task=b.dataset.task;
+ if(task==="zero"){$("modal-format").classList.add("open");return;}
+ if(task==="continuar"){enterEditor();toast("De volta à sua arte — salva sozinha ✓");return;}
+ tplPreset={promo:{cat:"Vendas",query:""},story:{cat:"Redes sociais",query:"story"},
+  convite:{cat:"Todas",query:"convite"},aniversario:{cat:"Festa",query:"aniversário"}}[task]||null;
+ enterEditor();openPanel("modelos");
+ toast("Passo 1: toque num modelo que você gostar");
+});
+$("simple-full").onclick=()=>{if(!ui.welcomed)ui.propsOpen=false;setMode("full");enterEditor();toast("Editor completo — tudo ao seu alcance");};
+$("simple-help").onclick=()=>$("modal-help").classList.add("open");
+$("simple-letters").onclick=cycleLetters;
+$("guided-models").onclick=()=>openPanel("modelos");
+$("guided-photo").onclick=()=>openPanel("imagem");
+$("guided-send").onclick=()=>$("btn-export").click();
+$("guided-home").onclick=showSimpleHome;
+$("guided-full").onclick=()=>{setMode("full");enterEditor();toast("Editor completo — para voltar, Mais → Modo simples");};
+$("guided-texts").onclick=()=>openGuidedTexts();
+$("guided-texts-done").onclick=()=>{$("modal-guided-texts").classList.remove("open");fitToScreen();};
+function openGuidedTexts(){
+ const box=$("guided-text-fields");box.textContent="";
+ const texts=curPage().elements.filter(e=>e.type==="text"&&!e.hidden).slice(0,12);
+ if(!texts.length){
+  box.appendChild(h(`<div class="hint">Esta página ainda não tem texto. Toque no botão abaixo para adicionar um título.</div>`));
+  const b=h(`<button class="btn primary task-btn">➕ Adicionar texto</button>`);
+  b.querySelector("button").onclick=()=>{
+   $("modal-guided-texts").classList.remove("open");
+   addElement({type:"text",text:"Escreva aqui",w:700,h:120,fontSize:72,color:"#111827",align:"center",bold:true});
+   openGuidedTexts();
+  };
+  box.appendChild(b);
+ }
+ texts.forEach((e,i)=>{
+  const wrap=h(`<div><div class="label"><span>Texto ${i+1}</span></div>
+   <textarea class="input guided-text-input" rows="2" style="font-size:16px;min-height:56px" aria-label="Texto ${i+1}"></textarea></div>`);
+  const ta=wrap.querySelector("textarea");ta.value=e.text||"";
+  ta.addEventListener("input",()=>{e.text=ta.value;renderElements();markDirty("debounce");});
+  ta.addEventListener("change",()=>{flushHistory();renderPagesBar();});
+  box.appendChild(wrap);
+ });
+ $("modal-guided-texts").classList.add("open");
+}
+document.querySelectorAll("[data-format]").forEach(b=>b.onclick=()=>{
+ const [w,hh]=b.dataset.format.split("x").map(Number);
+ $("modal-format").classList.remove("open");
+ const cur=curPage();
+ if(!cur.elements.length&&!cur.drawings.length)resizeArtboard(w,hh,false);
+ else{
+  const pg=blankPage(w,hh,"Página "+(state.pages.length+1));
+  state.pages.splice(state.pageIndex+1,0,pg);state.pageIndex++;
+  state.selected.clear();fitToScreen();renderAll();markDirty("now","nova página");
+ }
+ state.hintDismissed=true;updateHint();enterEditor();
+ toast("Página em branco pronta — adicione texto, foto ou forma");
+});
+$("hint-dismiss").onclick=()=>$("modal-format").classList.add("open");
+/* Mais (celular) */
+$("tool-more").onclick=()=>$("modal-more").classList.add("open");
+document.querySelectorAll("[data-more-panel]").forEach(b=>b.onclick=()=>{
+ $("modal-more").classList.remove("open");openPanel(b.dataset.morePanel);
+});
+$("more-projects").onclick=()=>{$("modal-more").classList.remove("open");openProjects();};
+$("more-theme").onclick=()=>{$("modal-more").classList.remove("open");$("btn-theme").click();};
+$("more-help").onclick=()=>{$("modal-more").classList.remove("open");$("modal-help").classList.add("open");};
+$("more-letters").onclick=cycleLetters;
+$("more-simple").onclick=()=>{$("modal-more").classList.remove("open");setMode("simple",true);};
+$("more-grid").onclick=()=>{$("modal-more").classList.remove("open");$("btn-grid").click();
+ toast(state.showGrid?"Grade ligada":"Grade desligada");};
+$("more-snap").onclick=()=>{$("modal-more").classList.remove("open");$("btn-snap").click();};
+$("more-fit").onclick=()=>{$("modal-more").classList.remove("open");fitToScreen();};
+/* Ajuda por tarefa: botões levam direto ao lugar */
+document.querySelectorAll("[data-help-go]").forEach(b=>b.onclick=()=>{
+ const go=b.dataset.helpGo;$("modal-help").classList.remove("open");hideSimpleHome();
+ if(go==="textos")openGuidedTexts();
+ if(go==="imagem")openPanel("imagem");
+ if(go==="enviar")$("btn-export").click();
+ if(go==="modelos")openPanel("modelos");
+ if(go==="letras")cycleLetters();
+ if(go==="tema")$("btn-theme").click();
+ if(go==="config")openPanel("config");
+});
+/* Foco no ajuste certo ao tocar Fonte/Cor/Tamanho na barra da seleção */
+function focusAjuste(kind){
+ if(isDesktop()){ui.propsOpen=true;saveUi();applyUi();refreshProps(true);}
+ else openPanel("ajustes");
+ setTimeout(()=>{
+  const root=isDesktop()?$("props-body"):$("drawer-body");
+  let el=null;
+  if(kind==="font")el=root.querySelector("#e-font");
+  if(kind==="color")el=root.querySelector('input[type="color"]');
+  if(kind==="size")el=[...root.querySelectorAll("input[type=range]")]
+   .find(r=>r.getAttribute("aria-label")==="Tamanho da fonte");
+  if(el){el.scrollIntoView({block:"center"});el.focus({preventScroll:true});}
+ },120);
+}
+/* Enviar/Salvar por tarefa (reusa a exportação fiel existente) */
+function exportTask(kind,after){
+ $("exp-pages").value="current";
+ const btn=document.querySelector(`[data-exp="${kind}"]`);
+ if(!btn)return;
+ btn.click();
+ let tries=0;
+ const iv=setInterval(()=>{
+  tries++;
+  if($("modal-share").classList.contains("open")){clearInterval(iv);after&&after();}
+  else if(tries>80)clearInterval(iv);
+ },100);
+}
+$("exp-whatsapp").onclick=()=>exportTask("png2",()=>$("share-send").click());
+$("exp-save-image").onclick=()=>exportTask("png2",()=>{
+ $("share-download").click();$("modal-share").classList.remove("open");
+ toast("Imagem salva no aparelho ✓");
+});
+$("exp-save-pdf").onclick=()=>exportTask("pdf",()=>{
+ $("share-download").click();$("modal-share").classList.remove("open");
+ toast("PDF salvo — pronto para imprimir ✓");
 });
 
 /* ---------- Topo do PC, ajuda, painéis redimensionáveis ---------- */
@@ -3593,6 +4049,7 @@ function registerServiceWorker(){
 }
 /* ---------- Início: restaura o último trabalho, sem duplicar ---------- */
 (async function init(){
+ let savedUpdatedAt=0;
  await Store.init();
  try{
   const theme=await Store.get("meta","theme");
@@ -3616,7 +4073,6 @@ function registerServiceWorker(){
   }
   const last=await Store.get("meta","lastProjectId");
   const saved=last&&last.v?await Store.get("projects",last.v):null;
-  let savedUpdatedAt=0;
   if(saved){
    const clean=sanitizeProject(saved);
    state.projectId=saved.id;state.name=clean.name;state.pages=clean.pages;state.hintDismissed=true;
@@ -3649,8 +4105,12 @@ function registerServiceWorker(){
  lastSavedAt=Date.now();
  setSaveStatus(Store.mode==="idb"?savedStatusText():"Reserva local");
  refreshFolderBoxes();updateTemplateBanner();registerServiceWorker();startUpdateChecks();
- applyUi();
- if(isDesktop()&&ui.panelOpen&&ui.lastPanel)openPanel(ui.lastPanel);
+ applyFontScale();
+ if(!ui.mode)ui.mode=savedUpdatedAt?"full":"simple";
+ document.body.classList.toggle("simple-mode",ui.mode==="simple");
+ if(ui.mode==="simple")showSimpleHome();
+ saveUi();applyUi();
+ if(ui.mode==="full"&&isDesktop()&&ui.panelOpen&&ui.lastPanel)openPanel(ui.lastPanel);
  refreshProps(true);
  if(isDesktop())requestAnimationFrame(fitToScreen);
  document.querySelector(".ver").textContent="v"+APP_VERSION.split(".").slice(0,2).join(".");

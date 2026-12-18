@@ -1,11 +1,11 @@
 {
   "name": "nossa-arte",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "private": true,
   "description": "Nossa Arte — editor de artes local e gratuito. A arte é nossa.",
   "scripts": {
     "build": "node build.js",
-    "test": "node test-v2.js && node test-v21.js && node test-pc.js && node test-themes.js"
+    "test": "node test-v2.js && node test-v21.js && node test-pc.js && node test-themes.js && node test-ux.js"
   },
   "devDependencies": {
     "jsqr": "^1.4.0",

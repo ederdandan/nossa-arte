@@ -20,7 +20,7 @@ const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
   if (url.pathname.endsWith('version.json')) {
     res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-    return res.end(JSON.stringify({ version: '2.1.1', notes: 'teste' }));
+    return res.end(JSON.stringify({ version: '2.2.0', notes: 'teste' }));
   }
   let file = path.join(DIR, url.pathname === '/' ? 'index.html' : url.pathname);
   if (!file.startsWith(DIR) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
@@ -48,6 +48,7 @@ const NEW = ['rosa-suave', 'verde-menta', 'lavanda', 'areia', 'oceano', 'grafite
   const ev = (fn, ...a) => page.evaluate(fn, ...a);
   const shot = n => page.screenshot({ path: path.join(SHOTS, n + '.png') });
   const theme = () => ev(() => document.documentElement.getAttribute('data-theme'));
+  await page.evaluateOnNewDocument(() => { try { if (!localStorage.getItem('nossa-arte-ui')) localStorage.setItem('nossa-arte-ui', JSON.stringify({mode:'full',welcomed:true,propsOpen:true,panelW:312,propsW:288,snap:true})); } catch(e){} });
 
   /* ---------- celular 390x844: botão Tema alcançável ---------- */
   console.log('\n[Celular 390x844]');

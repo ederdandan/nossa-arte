@@ -16,7 +16,7 @@ function check(name, cond, detail = '') {
 }
 
 /* servidor local: arquivos do repo + version.json controlável + página seed v1 */
-let servedVersion = { version: '2.1.1', notes: 'teste' };
+let servedVersion = { version: '2.2.0', notes: 'teste' };
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.md': 'text/markdown' };
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
@@ -95,6 +95,7 @@ const MOCK_FS = () => {
   page.on('response', r => { if (r.status() >= 400) consoleErrors.push('HTTP ' + r.status() + ' ' + r.url()); });
   page.on('requestfailed', r => consoleErrors.push('requestfailed ' + r.url()));
   page.on('dialog', async d => { await d.accept(page.__dialogAnswer ?? d.defaultValue()); });
+  await page.evaluateOnNewDocument(() => { try { if (!localStorage.getItem('nossa-arte-ui')) localStorage.setItem('nossa-arte-ui', JSON.stringify({mode:'full',welcomed:true,propsOpen:true,panelW:312,propsW:288,snap:true})); } catch(e){} });
   const ev = (fn, ...a) => page.evaluate(fn, ...a);
   const shot = n => page.screenshot({ path: path.join(SHOTS, n + '.png') });
   const bodyHas = t => ev(t => document.body.innerText.includes(t), t);
@@ -115,7 +116,7 @@ const MOCK_FS = () => {
     r.onerror = () => res(null);
   }));
   check('banco na v2 com store templates', stores && stores.v === 2 && stores.stores.includes('templates'), JSON.stringify(stores));
-  check('versão v2.1 visível no topo', await ev(() => document.querySelector('.ver').textContent.includes('2.1')));
+  check('versão v2.2 visível no topo', await ev(() => document.querySelector('.ver').textContent.includes('2.2')));
 
   /* ---------- biblioteca ampliada ---------- */
   console.log('\n[B] Biblioteca de modelos do dia a dia');
@@ -388,12 +389,12 @@ const MOCK_FS = () => {
     };
   }));
   check('visibilitychange salvou no aparelho', idbName.includes('Salvo ao esconder'), JSON.stringify(idbName));
-  check('status com hora do salvamento', await ev(() => /Salvo ✓ \d{2}:\d{2}/.test(document.getElementById('save-status').textContent)),
+  check('status com hora do salvamento', await ev(() => /Salvo sozinho ✓ \d{2}:\d{2}/.test(document.getElementById('save-status').textContent)),
     await ev(() => document.getElementById('save-status').textContent));
 
   /* ---------- aviso de atualização ---------- */
   console.log('\n[F] Aviso de nova versão');
-  servedVersion = { version: '2.1.1', notes: '' };
+  servedVersion = { version: '2.2.0', notes: '' };
   await ev(() => checkForUpdate(true)); await sleep(600);
   check('versão igual não mostra banner', await ev(() => !document.getElementById('update-banner').classList.contains('visible')));
   servedVersion = { version: '9.9.9', notes: 'novidades de teste' };
@@ -418,7 +419,7 @@ const MOCK_FS = () => {
   await sleep(1800);
   check('atualizar recarregou a página', page.url().includes('atualizado=9.9.9'), page.url());
   check('projeto salvo antes de atualizar', await ev(() => document.getElementById('project-name').value === 'Antes de atualizar'));
-  servedVersion = { version: '2.1.1', notes: '' };
+  servedVersion = { version: '2.2.0', notes: '' };
 
   /* ---------- PWA offline ---------- */
   console.log('\n[G] PWA offline (service worker)');
@@ -443,14 +444,14 @@ const MOCK_FS = () => {
 
   /* ---------- celular ---------- */
   console.log('\n[H] Celular 390x844');
-  const mob = await browser.newPage();
+  const mobCtx = await browser.createBrowserContext();
+  const mob = await mobCtx.newPage();
   mob.on('dialog', async d => { await d.accept(d.defaultValue()); });
   await mob.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
   await mob.goto(BASE + '/index.html', { waitUntil: 'load' }); await sleep(1600);
-  check('versão visível no celular', await mob.evaluate(() => {
-    const v = document.querySelector('.ver');
-    return getComputedStyle(v).display !== 'none' && v.textContent.includes('2.1');
-  }));
+  check('celular novo cai no modo simples com versão no DOM', await mob.evaluate(() =>
+    document.getElementById('simple-home').classList.contains('open') &&
+    document.querySelector('.ver').textContent.includes('2.2')));
   check('sem rolagem horizontal no celular', await mob.evaluate(() => document.documentElement.scrollWidth <= 391));
   await mob.evaluate(() => document.querySelector('[data-panel="modelos"]').click()); await sleep(1400);
   await mob.screenshot({ path: path.join(SHOTS, '09-celular-modelos.png') });

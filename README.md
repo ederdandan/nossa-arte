@@ -9,8 +9,22 @@ servidor. Projetos, imagens e modelos ficam no aparelho de quem usa.
 Publicado em https://ederdandan.github.io/nossa-arte/ (repo público por decisão
 do autor).
 
-## O que faz (v2.1.1)
+## O que faz (v2.2.0)
 
+- **Modo simples/guiado** como porta de entrada de quem chega: "O que você
+  quer fazer?" (promoção, story, convite, aniversário, do zero, continuar) →
+  modelo → trocar texto/foto em campos grandes → enviar/salvar, sempre com
+  saída para o **editor completo** (escolha lembrada; quem já usa não é
+  obrigado). Boas-vindas em 3 balões puláveis na primeira abertura
+- **Usabilidade para todas as idades**: modelos primeiro no painel (salvar
+  como meu modelo recolhido), barra do celular com 5 ferramentas + **Mais**
+  nomeado, botão **Enviar / Salvar** por tarefa (WhatsApp/compartilhar,
+  salvar imagem, PDF; formatos técnicos em "Outras opções"), alvos de toque
+  de 44px e fontes mínimas de 12px, barra da seleção com rótulos
+  (Editar texto · Fonte · Cor · Tamanho · Duplicar · Excluir), excluir com
+  botão **Desfazer** no aviso por 6s, linguagem comum (partes da arte,
+  duas cores, minhas cores e logo, temas em português), **Letras maiores**
+  (normal/grandes/enormes, salva) e ajuda **"Como faço para…?"**
 - **56 modelos prontos do dia a dia** em português, em 13 categorias com busca
   (vendas, redes sociais, igreja, negócios, festa, comida, beleza, saúde,
   serviços, educação, eventos, datas e social), com favoritos e recentes
@@ -80,7 +94,10 @@ Testes (Puppeteer + Chromium local): `node test-v2.js` (regressão),
 aviso de atualização) e `node test-pc.js` (modo PC, menu de contexto,
 Alt+arrastar, marquee, Ctrl+S na pasta mockada, painéis com memória,
 1024/1440/1920, celular) e `node test-themes.js` (15 temas, contraste
-calculado, persistência, botão Tema no celular e no PC). `npm test` roda os quatro.
+calculado, persistência, botão Tema no celular e no PC) e
+`node test-ux.js` (modo simples guiado, modelos primeiro, barra 5+Mais,
+enviar/salvar por tarefa, alvos/fontes medidos, toast com Desfazer,
+letras maiores, ajuda). `npm test` roda os cinco.
 
 ### Passo de release (obrigatório)
 
